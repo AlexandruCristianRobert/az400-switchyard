@@ -10,6 +10,7 @@ import Speech from '../audio/Speech'
 import {coachRow,coaching,related} from '../coach/index.mjs'
 import {causes,setCause} from '../core/reflection.mjs'
 import {compareLink} from './rehearsals.mjs'
+import {catchupTitle} from '../learn/catchup.mjs'
 
 function DomainScores({scores,previous}) {
   return <section className="stack domain-results">
@@ -157,6 +158,7 @@ function Summary({result}) {
             {!!done?.retried&&<small>{done.hits} of {done.retried} retries correct</small>}
           </div>
           <MissedRetries result={result}/>
+          {result.title===catchupTitle&&<a className="link" href="#/objectives/open">See tasks still without practice <ArrowRight size={17}/></a>}
           {paper&&<a className="link" href={compareLink(result)}><ChartNoAxesCombined size={17}/> Review pace and compare rehearsals <ArrowRight size={17}/></a>}
         </section>
         <TransferNote result={result}/>

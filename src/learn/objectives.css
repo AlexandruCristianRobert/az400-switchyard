@@ -3,6 +3,24 @@
 .objective-search .grid-2{gap:15px}
 .objective-search select{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .objective-help p{font-size:.963rem;color:var(--dim)}
+.catchup{background:#e8f4ef;padding:clamp(16px,2vw,24px);box-shadow:0 0 0 1px #c7e1d7}
+.catchup h2{font-size:clamp(1.2rem,1.55vw,1.42rem);margin-bottom:5px}
+.catchup h2 svg,.catchup-action>svg{color:var(--primary)}
+.catchup .segments{background:#d7e9e1}
+.catchup-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:13px}
+.catchup-action{display:flex;align-items:center;gap:12px;padding:15px 17px;border-radius:12px;background:white;color:var(--ink);font-weight:680;line-height:1.35;text-decoration:none;box-shadow:0 0 0 1px #cadece}
+.catchup-action>span:not(.time){flex:1}
+.catchup-action small{display:block;font-weight:480;font-size:.86rem;line-height:1.4;margin-top:3px}
+.catchup-action:hover{box-shadow:0 0 0 1px var(--primary)}
+.catchup-action:hover>span:not(.time){color:var(--primary)}
+@media(max-width:500px){
+ .catchup .segments{width:100%}
+ .catchup .segments button{flex:1;padding-inline:5px;white-space:nowrap}
+ .catchup-action{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:14px}
+ .catchup-action>svg:first-child{display:none}
+ .catchup-action>svg:last-child{grid-row:1;grid-column:2}
+ .catchup-action .time{justify-content:flex-start}
+}
 .objectives-group{margin:32px 0}
 .objectives-group>.split{margin-bottom:13px}
 .objectives-group h2{font-size:clamp(1.3rem,1.9vw,1.66rem)}

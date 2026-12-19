@@ -11,6 +11,7 @@ import Speech from '../audio/Speech'
 import {links} from './links.mjs'
 import {practical} from '../core/practicals.mjs'
 import Worked from '../diagrams/Worked.jsx'
+import Catchup from './Catchup.jsx'
 
 function PinButton({item}) {
   const {s,change}=useApp()
@@ -99,7 +100,11 @@ export function Explorer({shortOnly=false}) {
         <small role="status">{results.length} {shortOnly?'lessons':'tasks'} shown</small></div>
       {!shortOnly&&<EvidenceLegend/>}
     </section>
-    {!results.length&&<Empty title="Nothing matches these filters"><Button variant="secondary" onClick={all}>Show everything</Button></Empty>}
+    {!shortOnly&&status==='untested'&&results.length>0&&<Catchup results={results}/>}
+    {!results.length&&<Empty title={status==='untested'&&tried===total?'You’ve tried every mapped task':'Nothing matches these filters'}>
+      {status==='untested'&&tried===total?<Button href="#/review">Review misses and guesses</Button>:
+        <Button variant="secondary" onClick={all}>Show everything</Button>}
+    </Empty>}
     {order.map(t=>{
       const rows=results.filter(row=>row.item.topic===t)
       if(!rows.length) return null

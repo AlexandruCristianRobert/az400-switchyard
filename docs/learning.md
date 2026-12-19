@@ -32,6 +32,12 @@ The schedule uses the browser's local dates. [Edit the plan](https://alexandrucr
 
 [By skill](https://alexandrucristianrobert.github.io/az400-switchyard/#/route/skills/3.4) shows where a topic occurs. Choose a bar to see the activities assigned to that day. A plus sign marks a day with only optional work for that topic. Times use the main plan, including work you completed early. The forecast can change as you answer questions. Mixed sets, papers and breaks have no single topic and do not add minutes to any bar. Use the daily view for the full time commitment.
 
+## After a busy day
+
+Open [Exam objectives → No practice](https://alexandrucristianrobert.github.io/az400-switchyard/#/objectives/open) and choose 5, 10 or 20 minutes in **Quick catch-up**. The two suggestions are alternatives. Try the unseen questions if you want to test your reasoning across tasks. Choose the exercise if you need to make something work. A filter such as *3.4* restricts both suggestions. A pinned task takes priority, followed by topics from earlier days.
+
+The time is an estimate. No new timer starts. A wrong answer counts as an attempt and returns in Review. Aim to explain the rule on a later day, even after the list of untouched tasks is empty. The two rehearsal papers keep their own questions.
+
 ## How to practise
 
 | When this happens | Try this next | Why |

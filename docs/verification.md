@@ -35,6 +35,7 @@ Run each file with `node scripts/<filename>`. Most checks use a local Vite previ
 | `designer.mjs`, `release.mjs`, `reference.mjs` | Edit job graphs in two forms, test release decisions, check source links and try timed reference searches. |
 | `rehearsals.mjs`, `check-transfer.mjs`, `check-personal.mjs`, `check-recap.mjs` | Compare first attempts, apply the rule to a new case, retry a missed decision, verify original scores and print A4 recaps. |
 | `worksheet.mjs` | Check the worksheet fields and destinations, download it offline from the study plan on a narrow phone, compare it with the original and open all 16 linked app pages offline. |
+| `catchup.mjs` | Pick a short activity using time and topic filters, save and resume a question set, try a lab and check that the next set offers fresh questions on desktop and a phone. |
 | `find.mjs`, `check-pace.mjs`, `progress.mjs` | Follow search results, pause the timer, recover records, handle two open tabs and simulate storage failures. |
 | `schedule.mjs` | Simulate a learner using the production scheduler. The optional JSON argument accepts `days`, `minutes`, `skip`, `overrides`, `errors`, `priority` and `randomSeed`. It substitutes recorded outcomes for UI work. |
 
@@ -59,7 +60,7 @@ The following scripts use elapsed time by default. Set `QA_ACCELERATED=1` to adv
 | `guided-paper.mjs` | An 80-minute rehearsal with pacing guidance, a device change and automatic submission. |
 | `offline-focus.mjs` | A 45-minute study window and five-minute break on a narrow touch viewport, including reloads while offline. |
 
-During preparation for the December release, the automated checks passed 709 unit and content tests. The seven-layout audit recorded 1,295 checks. Both the desktop and narrow touch runs in Chrome completed all 208 activities and checked all 506 questions. A full twelve-day browser exercise reached all 112 mapped tasks by December 28. Its dates, opportunities and counts reflect that specific simulated learner. Actual plans vary with prior results, available minutes, days off and the time left.
+During preparation for the December release, the automated checks passed 713 unit and content tests. The initial seven-layout audit recorded 1,295 checks. Both the desktop and narrow touch runs in Chrome completed all 208 activities and checked all 506 questions. A full twelve-day browser exercise reached all 112 mapped tasks by December 28. Its dates, opportunities and counts reflect that specific simulated learner. Actual plans vary with prior results, available minutes, days off and the time left.
 
 Edge, Playwright Firefox and Playwright WebKit also completed the 16-activity sample. An early WebKit trial caught an address change that could leave the study plan displaying the previous tab during startup. After updating the navigation listener, 72 rapid WebKit trials reached the requested skill, changed views and returned through browser history. The Firefox editor checks enter YAML through individual keystrokes to exercise normal typing.
 

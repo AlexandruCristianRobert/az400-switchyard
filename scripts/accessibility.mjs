@@ -35,7 +35,7 @@ const axepath=createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 const useAxe=process.env.QA_AXE!=='0'
 const sections=[
   '','route','route/skills','route/skills/5.2','day/2026-12-21','day/2026-12-27','day/2026-12-30',
-  'learn','learn/audio','learn/cases','learn/watch','video/lead-cycle','learn/terms','objectives','briefs','brief/3.2-04',
+  'learn','learn/audio','learn/cases','learn/watch','video/lead-cycle','learn/terms','objectives','objectives/open','briefs','brief/3.2-04',
   'guide/3.4','recall/3.4','recall/3.4/listen','investigate/3.4',
   'labs','labs/interactive','labs/build','labs/compare','lab/join','lab/gh-oidc',
   'labs/syntax','syntax/jobs','syntax/see/consume','labs/write','write/rolling','release/refunds','release/exchange',
