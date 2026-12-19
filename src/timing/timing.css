@@ -1,0 +1,106 @@
+.timing .timing-head{display:grid;grid-template-columns:1fr minmax(340px,38%);align-items:end;gap:24px;margin:6px 0 24px}
+.timing .timing-stage{scroll-margin-top:22px}
+.timing .timing-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 26px}
+.timing .timing-intro>p{font-size:1.025rem}
+.timing .timing-primer{font-size:.955rem}
+.timing .timing-primer[open]{flex-basis:100%;padding:14px 18px;background:var(--soft);border-radius:12px}
+.timing .timing-primer p{max-width:84ch}
+.timing .timing-desk,.timing .timing-compare,.timing .timing-review{
+ display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);align-items:start;
+ gap:18px var(--gap);grid-template-rows:min-content auto
+}
+.timing .timing-desk{grid-template-rows:max-content minmax(0,1fr);grid-template-areas:'code ask' 'trace ask'}
+.timing .timing-desk>.timing-code{grid-area:code}
+.timing .timing-ask{grid-area:ask}
+.timing .timing-ask h2{font-size:clamp(22px,1.96vw,28px);line-height:1.22}
+.timing .timing-code pre{line-height:1.65;font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.timing .timing-code .code-line{width:auto;min-width:0;padding-left:2.45em;text-indent:-2.45em}
+.timing .timing-code .code-line>span{min-width:2.72em;text-indent:0}
+.timing samp{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.905em}
+.timing .pick{display:flex;align-items:center;gap:12px;padding:13px 15px;line-height:1.48}
+.timing .pick:has(input:enabled):hover{background:var(--soft2);border-color:var(--primary)}
+.timing .pick:has(input:checked:enabled){background:#e9f4f1;border-color:var(--primary);box-shadow:inset 0 0 0 .5px var(--primary)}
+.timing .pick:has(input:disabled){cursor:default}
+.timing .pick:has(input:focus-visible){outline:3px solid #1662c7;outline-offset:3px}
+.timing .pick input:focus-visible{outline:0;box-shadow:none}
+.timing .pick svg,.timing .pick small{margin-left:auto}
+.timing .pick small{white-space:nowrap;flex-shrink:0}
+.timing .timing-feedback>p:first-of-type{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.timing .timing-feedback samp{border-radius:6px;background:var(--soft);color:var(--deep);padding:4px 8px}
+.timing .timing-feedback,.timing .timing-choices{scroll-margin:20px}
+.timing .timing-readings{grid-area:trace;padding:0 6px}
+.timing .timing-readings ol{padding:0;list-style:none}
+.timing .timing-readings li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:7px 0;margin:0}
+.timing .timing-readings li:not(:last-child)::before{
+ content:'';position:absolute;left:13px;top:21px;height:100%;width:2px;background:var(--line-dark)
+}
+.timing .timing-readings li.observed::before{background:var(--primary)}
+.timing .timing-node{position:relative;display:grid;place-items:center;width:28px;height:28px;background:var(--paper);border:2px solid var(--line-dark);color:var(--dim);font-size:.84rem;font-weight:680;line-height:1;border-radius:50%}
+.timing [aria-current=step] .timing-node{color:var(--orange);background:var(--warm);border-color:var(--rust)}
+.timing .observed .timing-node{color:white;background:var(--primary);border-color:var(--primary)}
+.timing .timing-readings li>div,.timing .timing-readings summary{display:flex;align-items:center;gap:5px 12px;min-height:28px;font-size:.94rem;flex-wrap:wrap}
+.timing .timing-readings li>div span,.timing .timing-readings summary span{flex:1 1 124px}
+.timing .timing-readings [aria-current=step] small{color:var(--orange);font-weight:620}
+.timing .timing-readings summary,.timing .timing-answer summary{list-style:none}
+.timing .timing-readings summary::-webkit-details-marker,.timing .timing-answer summary::-webkit-details-marker{display:none}
+.timing .timing-readings summary:hover span{ text-decoration:underline;text-underline-offset:3px}
+.timing .timing-readings summary samp{font-weight:550;color:var(--ink);background:var(--soft);padding:3px 7px;border-radius:6px;max-width:100%}
+.timing .timing-readings p{font-size:.94rem}
+.timing .timing-readings details[open] svg,.timing .timing-answer[open] summary svg{transform:rotate(180deg)}
+.timing .timing-compare{grid-template-areas:'source controls' 'source next';grid-template-rows:max-content minmax(0,1fr)}
+.timing .timing-diff{grid-area:source}
+.timing .timing-continue{grid-area:next}
+.timing .timing-edits{grid-area:controls}
+.timing .timing-original{display:grid;gap:6px;padding:12px 16px;font-size:.92rem;background:var(--soft2);border-radius:12px}
+.timing .timing-table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.92rem}
+.timing .timing-table :is(td,th){border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;overflow-wrap:anywhere;line-height:1.4}
+.timing .timing-table th{color:var(--ink);font-weight:640}
+.timing .timing-table thead th{font-size:.89rem}
+.timing .timing-table .timing-changed{color:var(--orange);background:var(--warm);font-weight:610;box-shadow:inset 2px 0 0 var(--rust)}
+.timing .timing-review{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.timing .timing-answer{border-top:1px solid var(--line-dark)}
+.timing .timing-answer:last-child{border-bottom:1px solid var(--line-dark)}
+.timing .timing-answer>summary{display:flex;align-items:center;gap:11px;padding:16px 3px;margin:0}
+.timing .timing-answer>summary:hover{color:var(--ink)}
+.timing .timing-answer>summary .tag{margin-left:auto}
+.timing .timing-answer>div{padding-bottom:18px}
+.timing .timing-answer samp{display:block;font-weight:580;margin:6px 0}
+.timing .timing-recap dd{margin-top:4px}
+.timing .timing-recap dt:not(:first-child){margin-top:15px}
+.timing .timing-foot{padding-top:28px}
+@media(max-width:900px){
+ .timing .timing-head{grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+ .timing .step-dots{max-width:470px}
+ .timing .timing-desk,.timing .timing-compare,.timing .timing-review{grid-template-columns:minmax(0,1fr);gap:16px}
+ .timing .timing-desk{grid-template-rows:auto;grid-template-areas:'code' 'ask' 'trace'}
+ .timing .timing-compare{grid-template-rows:auto;grid-template-areas:'controls' 'source' 'next'}
+ .timing .timing-readings{padding:0 2px}
+}
+@media(max-width:600px){
+ .timing .timing-code pre{font-size:.79rem;line-height:1.57;padding:13px 11px}
+ .timing .timing-code .code-line{padding-left:2.12em;text-indent:-2.12em}
+ .timing .timing-code .code-line>span{min-width:2.35em}
+ .timing .timing-intro>p{font-size:.96rem}
+ .timing .timing-ask{padding:15px}
+ .timing .pick{padding:11px;gap:10px}
+ .timing .timing-table :is(td,th){padding:9px 6px}
+ .timing .timing-table samp{font-size:.81rem}
+ .timing .timing-stage{scroll-margin-top:12px}
+ .timing .timing-readings li{gap:9px}
+ .timing .timing-readings li>div,.timing .timing-readings summary{font-size:.9rem;gap:6px}
+ .timing .timing-readings li>div span,.timing .timing-readings summary span{flex-basis:100px}
+ .timing .step-dots{font-size:.8rem;gap:6px}
+}
+@media(max-width:380px){
+ .timing .crumb{gap:8px}
+ .timing .crumb>.row{font-size:.8rem;gap:5px}
+ .timing .timing-table{font-size:.87rem}
+ .timing .timing-table samp{font-size:.77rem}
+ .timing .timing-ask .split{gap:6px}
+ .timing .timing-ask .wrap .button{padding-inline:11px}
+ .timing .timing-answer>summary{gap:7px}
+}
+@media(forced-colors:active){
+ .timing .timing-node,.timing .timing-changed{border:2px solid currentColor}
+ .timing .timing-code .highlighted{outline:1px dashed currentColor}
+}

@@ -1,0 +1,9 @@
+.recall-title{font-size:clamp(28px,3vw,39px)}
+.recall-pane{padding:clamp(18px,3.8vw,42px)}
+.recall-pane h2,.listen-prompt h2{line-height:1.28}
+.listen-prompt{display:grid;align-content:center;gap:14px;min-height:180px;padding:24px;border-radius:16px;background:#dff0e9}
+.count-in{display:flex;align-items:center;color:var(--primary);gap:10px;font-weight:600}
+.count-in span{font-variant-numeric:tabular-nums;width:50px;height:50px;border-radius:50%;background:white;display:grid;place-items:center}
+.recall-row{border-bottom:1px solid var(--line);padding:10px 0}
+.recall-row summary{font-size:.96rem}
+.recall-target .audio{margin-top:7px}

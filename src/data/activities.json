@@ -1,0 +1,442 @@
+{
+  "brief": {
+    "1.1-02": {
+      "title": "Keep the right issue replies",
+      "topic": "1.1"
+    },
+    "1.2-03": {
+      "title": "Time a reviewer’s queue",
+      "topic": "1.2"
+    },
+    "1.2-04": {
+      "title": "Scope a test trend",
+      "topic": "1.2"
+    },
+    "1.2-05": {
+      "title": "Count affected repositories",
+      "topic": "1.2"
+    },
+    "1.2-06": {
+      "title": "Separate deployments from alerts",
+      "topic": "1.2"
+    },
+    "1.2-07": {
+      "title": "Stop the recovery clock",
+      "topic": "1.2"
+    },
+    "1.3-01": {
+      "title": "Repair a wiki handoff",
+      "topic": "1.3"
+    },
+    "1.3-03": {
+      "title": "Ship the API document",
+      "topic": "1.3"
+    },
+    "1.3-04": {
+      "title": "Write notes for two tags",
+      "topic": "1.3"
+    },
+    "1.3-06": {
+      "title": "Connect just one more repository",
+      "topic": "1.3"
+    },
+    "1.3-07": {
+      "title": "Quiet a busy Teams channel",
+      "topic": "1.3"
+    },
+    "2.2-02": {
+      "title": "Recover a tiny design file",
+      "topic": "2.2"
+    },
+    "2.2-03": {
+      "title": "Keep two folders in a large clone",
+      "topic": "2.2"
+    },
+    "2.2-04": {
+      "title": "Adopt a shared component update",
+      "topic": "2.2"
+    },
+    "2.2-05": {
+      "title": "Trace a contributor’s access",
+      "topic": "2.2"
+    },
+    "2.2-08": {
+      "title": "Respond to an exposed credential",
+      "topic": "2.2"
+    },
+    "3.1-01": {
+      "title": "Restore the first public dependency",
+      "topic": "3.1"
+    },
+    "3.1-04": {
+      "title": "Reset the monthly release number",
+      "topic": "3.1"
+    },
+    "3.2-01": {
+      "title": "Find the first healthy sample",
+      "topic": "3.2"
+    },
+    "3.2-04": {
+      "title": "Balance uneven test batches",
+      "topic": "3.2"
+    },
+    "3.3-01": {
+      "title": "Choose a release platform",
+      "topic": "3.3"
+    },
+    "3.3-03": {
+      "title": "Restore a missing pull request check",
+      "topic": "3.3"
+    },
+    "3.3-04": {
+      "title": "Rebuild a private test worker",
+      "topic": "3.3"
+    },
+    "3.4-07": {
+      "title": "Share one protected variable group",
+      "topic": "3.4"
+    },
+    "3.4-08": {
+      "title": "Extract a reusable Classic sequence",
+      "topic": "3.4"
+    },
+    "3.5-06": {
+      "title": "Patch two supported booking lines",
+      "topic": "3.5"
+    },
+    "3.6-02": {
+      "title": "Pin the tested worker image",
+      "topic": "3.6"
+    },
+    "3.6-03": {
+      "title": "Probe the candidate slot",
+      "topic": "3.6"
+    },
+    "3.6-04": {
+      "title": "Stop a release on schema failure",
+      "topic": "3.6"
+    },
+    "3.7-04": {
+      "title": "Move a DSC baseline to a machine assignment",
+      "topic": "3.7"
+    },
+    "3.7-05": {
+      "title": "Trace an existing self-service environment",
+      "topic": "3.7"
+    },
+    "3.8-05": {
+      "title": "Predict feed cleanup",
+      "topic": "3.8"
+    },
+    "3.8-06": {
+      "title": "Switch publishers without a duplicate release",
+      "topic": "3.8"
+    },
+    "4.1-01": {
+      "title": "Move the importer off Azure",
+      "topic": "4.1"
+    },
+    "4.1-03": {
+      "title": "Review a three-day repository grant",
+      "topic": "4.1"
+    },
+    "4.1-05": {
+      "title": "Rotate the timetable display token",
+      "topic": "4.1"
+    },
+    "4.1-07": {
+      "title": "Trace two repository permissions",
+      "topic": "4.1"
+    },
+    "4.1-09": {
+      "title": "Give the kiosk team its own backlog",
+      "topic": "4.1"
+    },
+    "4.2-01": {
+      "title": "Follow a rotated vault key",
+      "topic": "4.2"
+    },
+    "4.2-03": {
+      "title": "Separate trust from vault access",
+      "topic": "4.2"
+    },
+    "4.3-02": {
+      "title": "Onboard an Azure DevOps organization",
+      "topic": "4.3"
+    },
+    "4.3-04": {
+      "title": "Bring source checks into a PR",
+      "topic": "4.3"
+    },
+    "4.3-05": {
+      "title": "Prove a finding reaches a running workload",
+      "topic": "4.3"
+    },
+    "4.3-07": {
+      "title": "Trace a compiled build in its container",
+      "topic": "4.3"
+    },
+    "5.1-01": {
+      "title": "Turn grouped log results into a work item",
+      "topic": "5.1"
+    },
+    "5.1-03": {
+      "title": "Restore a missing guest performance chart",
+      "topic": "5.1"
+    },
+    "5.1-04": {
+      "title": "Locate the importer’s console errors",
+      "topic": "5.1"
+    },
+    "5.1-06": {
+      "title": "Check the connection to the ticket broker",
+      "topic": "5.1"
+    },
+    "5.1-07": {
+      "title": "Chart open issues by owning desk",
+      "topic": "5.1"
+    },
+    "5.1-08": {
+      "title": "Explain runner delays and usage",
+      "topic": "5.1"
+    },
+    "5.1-09": {
+      "title": "Separate personal mail from the duty channel",
+      "topic": "5.1"
+    },
+    "5.1-10": {
+      "title": "Scope a build subscription to one desk",
+      "topic": "5.1"
+    },
+    "5.2-01": {
+      "title": "Read four VM charts together",
+      "topic": "5.2"
+    },
+    "5.2-02": {
+      "title": "Count visits and measure a slowdown",
+      "topic": "5.2"
+    }
+  },
+  "peer": {
+    "peer-1.1-a": {
+      "title": "Move a refund bug after merge",
+      "topic": "1.1"
+    },
+    "peer-1.1-b": {
+      "title": "Archive a closed booking issue",
+      "topic": "1.1"
+    },
+    "peer-1.2-a": {
+      "title": "Count recent seat allocation bugs",
+      "topic": "1.2"
+    },
+    "peer-1.2-b": {
+      "title": "Report kiosk and mobile defects together",
+      "topic": "1.2"
+    },
+    "peer-1.3-a": {
+      "title": "Repair the release diagram",
+      "topic": "1.3"
+    },
+    "peer-1.3-b": {
+      "title": "Link station incidents to GitHub",
+      "topic": "1.3"
+    },
+    "peer-2.1-a": {
+      "title": "Exempt fare examples from review",
+      "topic": "2.1"
+    },
+    "peer-2.1-b": {
+      "title": "Filter the ticketing build policy",
+      "topic": "2.1"
+    },
+    "peer-2.2-a": {
+      "title": "Inspect the baggage branch",
+      "topic": "2.2"
+    },
+    "peer-2.2-b": {
+      "title": "Clean up an obsolete remote branch",
+      "topic": "2.2"
+    },
+    "peer-3.1-a": {
+      "title": "Share the station display SDK",
+      "topic": "3.1"
+    },
+    "peer-3.1-b": {
+      "title": "Reproduce tax engine dependencies",
+      "topic": "3.1"
+    },
+    "peer-3.2-a": {
+      "title": "Catch missing seat tests",
+      "topic": "3.2"
+    },
+    "peer-3.2-b": {
+      "title": "Approve a slow reservation endpoint",
+      "topic": "3.2"
+    },
+    "peer-3.3-a": {
+      "title": "Hold an agentless timetable review",
+      "topic": "3.3"
+    },
+    "peer-3.3-b": {
+      "title": "Schedule the station signing runner",
+      "topic": "3.3"
+    },
+    "peer-3.4-a": {
+      "title": "Protect receipt builds from cancellation",
+      "topic": "3.4"
+    },
+    "peer-3.4-b": {
+      "title": "Start ticket compatibility tests early",
+      "topic": "3.4"
+    },
+    "peer-3.5-a": {
+      "title": "Keep a trial on the reviewed revision",
+      "topic": "3.5"
+    },
+    "peer-3.5-b": {
+      "title": "Budget seat API rollout capacity",
+      "topic": "3.5"
+    },
+    "peer-3.6-a": {
+      "title": "Load the cabin upgrade flag",
+      "topic": "3.6"
+    },
+    "peer-3.6-b": {
+      "title": "Deploy fare changes to staging",
+      "topic": "3.6"
+    },
+    "peer-3.7-a": {
+      "title": "Hand off the station records store",
+      "topic": "3.7"
+    },
+    "peer-3.7-b": {
+      "title": "Preserve station network settings",
+      "topic": "3.7"
+    },
+    "peer-3.8-a": {
+      "title": "Retain the winter release report",
+      "topic": "3.8"
+    },
+    "peer-3.8-b": {
+      "title": "Explain a second cache miss",
+      "topic": "3.8"
+    },
+    "peer-3.9-a": {
+      "title": "Name two ticket storage accounts",
+      "topic": "3.9"
+    },
+    "peer-3.9-b": {
+      "title": "Stop a typo in the kiosk template",
+      "topic": "3.9"
+    },
+    "peer-4.1-a": {
+      "title": "Give the travel desk access to Boards",
+      "topic": "4.1"
+    },
+    "peer-4.1-b": {
+      "title": "Run a long timetable import",
+      "topic": "4.1"
+    },
+    "peer-4.2-a": {
+      "title": "Pass a signing secret through workflows",
+      "topic": "4.2"
+    },
+    "peer-4.2-b": {
+      "title": "Choose the production notification key",
+      "topic": "4.2"
+    },
+    "peer-4.3-a": {
+      "title": "Pause routine package upgrades",
+      "topic": "4.3"
+    },
+    "peer-4.3-b": {
+      "title": "Enforce dependency review on fares",
+      "topic": "4.3"
+    },
+    "peer-5.1-a": {
+      "title": "Monitor a new ticket printer VM",
+      "topic": "5.1"
+    },
+    "peer-5.1-b": {
+      "title": "Interpret availability retries",
+      "topic": "5.1"
+    },
+    "peer-5.2-a": {
+      "title": "Reconcile unique booking IDs",
+      "topic": "5.2"
+    },
+    "peer-5.2-b": {
+      "title": "Preserve the route failure denominator",
+      "topic": "5.2"
+    }
+  },
+  "assemble": {
+    "jobs": {
+      "title": "Join two test jobs",
+      "topic": "3.4"
+    },
+    "workflow": {
+      "title": "Rebuild a GitHub workflow",
+      "topic": "3.3"
+    },
+    "rollout": {
+      "title": "Prepare a slot swap",
+      "topic": "3.5"
+    },
+    "bicep": {
+      "title": "Reference an existing network",
+      "topic": "3.9"
+    },
+    "identity": {
+      "title": "Request a federated token",
+      "topic": "4.2"
+    },
+    "git": {
+      "title": "Bring a fix across safely",
+      "topic": "2.1"
+    },
+    "flow": {
+      "title": "Trace a release",
+      "topic": "1.1"
+    },
+    "kql": {
+      "title": "Rebuild a query",
+      "topic": "5.2"
+    }
+  },
+  "compare": {
+    "condition": {
+      "title": "Report or deploy?",
+      "topic": "3.2"
+    },
+    "capacity": {
+      "title": "Capacity or capability?",
+      "topic": "3.3"
+    },
+    "rollout": {
+      "title": "Swap or route traffic?",
+      "topic": "3.5"
+    },
+    "infrastructure": {
+      "title": "Create or reference?",
+      "topic": "3.9"
+    },
+    "identity": {
+      "title": "Identity or permission?",
+      "topic": "4.1"
+    },
+    "git": {
+      "title": "Undo or replay?",
+      "topic": "2.2"
+    },
+    "metrics": {
+      "title": "Lead time or cycle time?",
+      "topic": "1.2"
+    },
+    "signal": {
+      "title": "Which telemetry table?",
+      "topic": "5.2"
+    }
+  }
+}

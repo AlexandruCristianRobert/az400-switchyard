@@ -1,0 +1,13 @@
+.page-settings .wide-narrow{grid-template-columns:minmax(0,1.35fr) minmax(305px,1fr)}
+.page-settings h2{font-size:clamp(1.38rem,2.1vw,1.68rem)}
+.page-settings .stack .split.wrap{row-gap:2px}
+.page-settings .import-summary{display:grid;gap:12px}
+.import-summary .split{border-bottom:1px solid var(--line);padding-block:8px}
+.page-settings .clear-local{padding-top:16px;border-top:1px solid var(--line)}
+.page-settings .clear-local summary{color:#89432e}
+.page-settings .clear-local p{margin:0 0 15px}
+.page-settings .backups .note{font-size:.92rem}
+@media(max-width:820px){.page-settings .wide-narrow{grid-template-columns:minmax(0,1fr)}}
+.offline-panel>.pack{padding-top:18px;border-top:1px solid var(--line);font-size:.95rem}
+.offline-panel .pack h3{font-size:1.12rem}
+.offline-panel .pack button{font-size:.9rem}

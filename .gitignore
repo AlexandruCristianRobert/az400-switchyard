@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.tmp/
+.env*
+*.local
+*.log
+art-src/
+.playwright-mcp/
+Thumbs.db
+.DS_Store
+.vscode/
+coverage/
+public/audio/*.onnx
+__pycache__/
+.venv/

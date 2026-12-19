@@ -1,0 +1,100 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {firstGoal,localDay,distance,newProfile,validDay,plus,updateProfile,budget} from '../src/core/dates.mjs'
+import {forms,questions,extra,questionOrder,setChoice,isRight,completeAnswer,selectQuestions,topics,lessonBy} from '../src/core/questions.mjs'
+import {recordAttempt as record,dueIds,weak,uncertainty} from '../src/core/memory.mjs'
+
+test('December 19 has 12 local study days before the default target',()=>{
+  const start='2026-12-19',p=newProfile(start)
+  assert.equal(p.goal,firstGoal)
+  assert.equal(distance(p.since,p.goal),12)
+  assert.equal(budget(p,start),180)
+  assert.equal(budget({...p,overrides:{[start]:45}},start),45)
+  assert.equal(newProfile('2027-01-03').goal,'')
+  assert.equal(plus('2026-12-31',1),'2027-01-01')
+  assert.equal(localDay(new Date(2026,11,19,23,59)),'2026-12-19')
+  assert.equal(distance('2026-03-28','2026-03-30'),2)
+  assert.equal(validDay('2026-02-29'),false)
+  assert.equal(validDay('2028-02-29'),true)
+  assert.throws(()=>updateProfile(p,{goal:'2026-01-31'},start))
+  assert.throws(()=>updateProfile(p,{goal:'2027-02-01'},start))
+  assert.equal(updateProfile(p,{minutes:120},'2026-12-24').since,start)
+  assert.equal(updateProfile(p,{goal:'2027-01-05'},'2026-12-24').since,'2026-12-24')
+})
+
+test('All 321 extended questions keep their own rules, references and grading after shuffling',()=>{
+  assert.equal(extra.length,321)
+  assert.equal(new Set(extra.map(q=>q.id)).size,321)
+  assert.equal(topics.length,19)
+  assert.equal(forms.placement.length,10)
+  for(const q of extra) {
+    assert.ok(questions[q.id]&&lessonBy[q.topic])
+    assert.match(q.source.url,/^https:\/\//)
+    const order=questionOrder(q,()=>.999)
+    assert.equal(order.length,q.options.length)
+    assert.equal(new Set(order).size,order.length)
+    if(q.kind==='sequence'||q.kind==='match') assert.equal(isRight(q,order),false)
+    assert.ok(completeAnswer(q,q.correct))
+    assert.ok(isRight(q,q.correct))
+    assert.ok(!isRight(q,[]))
+    assert.ok(!isRight(q,q.correct.map(()=>null)))
+    if(q.correct.length>1) {
+      assert.equal(isRight(q,[...q.correct].reverse()),q.kind==='multiple')
+      assert.equal(isRight(q,q.correct.map(()=>q.correct[0])),false)
+    }
+  }
+})
+test('Swapping an already matched option preserves a one-to-one assignment',()=>{
+  const q=extra.find(q=>q.kind==='match')
+  let answer=setChoice(q,[],2,0)
+  assert.equal(answer.length,q.rows.length)
+  answer=setChoice(q,answer,1,1)
+  answer=setChoice(q,answer,1,0)
+  assert.deepEqual(answer.slice(0,2),[1,2])
+  assert.equal(completeAnswer(q,answer),false)
+})
+test('A mixed ten follows the domain pattern. Unseen questions take priority and tests are held out',()=>{
+  const selection=selectQuestions({})
+  assert.equal(selection.length,10)
+  assert.equal(selection.filter(id=>questions[id].topic[0]==='3').length,5)
+  assert.equal(new Set(selection.map(id=>questions[id].topic[0])).size,5)
+  const records=Object.fromEntries(selection.map(id=>[id,{day:'2026-12-19',tries:1}]))
+  assert.ok(selectQuestions(records,{limit:270}).every(id=>!records[id]&&!questions[id].caseId&&!questions[id].form))
+  const targeted=selectQuestions(records,{topic:'3.4',limit:5,level:'challenge'})
+  assert.equal(targeted.length,5)
+  assert.ok(targeted.every(id=>questions[id].level==='challenge'&&questions[id].topic==='3.4'))
+  assert.deepEqual(selectQuestions({},{ids:forms.placement}),[])
+})
+test('A correct guess is due tomorrow and does not become confident from a same-day repeat',()=>{
+  const guessed=record(null,{right:true,confidence:0},'2026-12-19')
+  const seen=record(guessed,{right:true,confidence:2},'2026-12-19')
+  assert.equal(seen.level,1)
+  assert.equal(seen.due,'2026-12-20')
+  assert.equal(seen.uncertain,true)
+  const later=record(seen,{right:true,confidence:2},'2026-12-20')
+  assert.equal(later.retained,1)
+  assert.equal(later.uncertain,false)
+  assert.equal(later.due,'2026-12-23')
+  assert.equal(record(later,{right:true,confidence:2},'2026-12-21').due,later.due)
+})
+test('A repair and a later recall carry different evidence',()=>{
+  const fail=record(null,{right:false,confidence:2},'2026-12-19')
+  assert.equal(fail.level,0)
+  assert.equal(fail.wrongConfident,1)
+  const fix=record(fail,{right:true,confidence:2},'2026-12-20')
+  assert.equal(fix.corrected,true)
+  assert.equal(fix.retained,0)
+  assert.equal(fix.due,'2026-12-21')
+  const later=record(fix,{right:true,confidence:2},'2026-12-21')
+  assert.equal(later.retained,1)
+  assert.equal(later.corrected,false)
+  assert.equal(later.first,false)
+})
+test('Older misses first, then uncertainty. Separate strong guesses from confident errors',()=>{
+  const ids=['3.4','3.2','2.1','2.2'].map(t=>extra.find(x=>x.topic===t).id)
+  const entries=[[false,2],[true,0],[true,2],[false,1]].map(([right,confidence],i)=>[ids[i],record(null,{right,confidence},'2026-12-19')])
+  const s={records:Object.fromEntries(entries),done:{}}
+  assert.deepEqual(dueIds(s.records,'2026-12-20'),[ids[0],ids[3],ids[1],ids[2]])
+  assert.equal(weak(s)[0].id,'3.4')
+  assert.deepEqual(uncertainty(s),{total:4,sure:2,sureRight:1,unsureRight:1,incorrect:2,later:0})
+})

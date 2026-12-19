@@ -1,0 +1,15 @@
+.glossary>.split{margin:0 0 17px}
+.term-list{background:white;border:1px solid var(--line);border-radius:16px;padding:0 22px}
+.term+.term{border-top:1px solid var(--line)}
+.term>summary{display:flex;align-items:center;gap:14px;list-style:none;padding:17px 0}
+.term>summary::-webkit-details-marker{display:none}
+.term[open]>summary{margin-bottom:0}
+.term>summary span{flex:1}
+.term[open]>summary svg{transform:rotate(180deg)}
+.term>summary small{max-width:50%;text-align:right}
+.term .definition{padding-bottom:18px}
+.usage{background:var(--soft2);padding:14px;border-radius:12px;width:fit-content}
+.look-up{max-height:53dvh;overflow:auto;padding:3px}
+.look-up .term-list{padding:0 15px}
+.term-card{max-width:800px}
+@media(max-width:600px){.term-list{padding:0 14px}.term>summary small{font-size:.77rem;max-width:40%}}

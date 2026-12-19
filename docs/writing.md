@@ -1,0 +1,54 @@
+# Write YAML
+
+The ticket service has a release to prepare. Start by reading a complete example and explaining each of its three decisions. Finish a second file with some of the structure already in place. Then write a fresh fragment from an empty editor. The last brief changes a constraint, such as the number of prerequisites, the source of a download or the permissions a job needs.
+
+Use the supplied fictional names only. The app can save drafts on this device and include them in a progress backup. Keep credentials, private configuration and production files out of the editor.
+
+## How to practise
+
+1. Before looking at each explanation, predict the effect of removing the highlighted lines.
+2. Finish the guided file. If you get stuck, the first hint explains the decision and the second gives a syntax clue.
+3. For the independent file, identify the parent field and the number of list items before typing. Read the first diagnostic, repair the smallest relevant part and check again.
+4. A day later, try the fragment from memory. Say what would change if a single constraint changed. For an extra check, use a related pipeline lab to inspect the consequences of a missing dependency or a blocked deployment.
+
+The ten workshops take about **105 minutes** in total. The following groups fit inside shorter study blocks. Keep room for the rehearsals on the study plan.
+
+| Time | Practise together | Question to answer without the editor |
+| --- | --- | --- |
+| 19 min | Agent demands and private runners | Can a job be ready to run while no eligible machine is available? |
+| 29 min | Step templates, reusable workflows and variable groups | Which file declares the input types, and who authorizes shared settings? |
+| 22 min | Completion triggers and artifact downloads | What would happen if the release selected its own run for both downloads? |
+| 26 min | Environment checks and rolling updates | Who decides whether this stage may start, and which setting limits a VM batch? |
+| 9 min | Job permissions | What still has to be configured in Azure after GitHub can issue an identity token? |
+
+The sequence follows the [IES guidance on spacing practice and alternating examples with problems](https://ies.ed.gov/ncee/wwc/PracticeGuide/1). Removing the last steps first draws on [Renkl and colleagues’ experiments with fading worked examples](https://www.tandfonline.com/doi/abs/10.1080/00220970209599510). The line groups name the purpose of each piece of code. A [study of subgoal labels in introductory programming](https://link.springer.com/article/10.1186/s40594-020-00222-7) found better performance on early quizzes, with no significant average exam advantage. The exercises give evidence about specific skills. They cannot predict an AZ-400 score.
+
+## What the checker accepts
+
+The checker reads **one fragment** at the level named in the brief. The surrounding workflow, build results, resource permissions, environments and agent capabilities are assumed. Focus on the fields the brief requests. A valid full workflow can contain extra settings outside this exercise.
+
+- The checker reads the parsed keys, types, lists and values. It accepts comments, Windows and Unix line endings, single or double quotes around strings, flow and block lists, and equivalent indentation. Most mappings can be reordered. Some Azure list items need the identifying field first, as noted below.
+- Job, pipeline, variable, input and artifact names belong to the scenario. Keep their specified spelling and case. Capability comparisons and GitHub runner labels ignore case. Prerequisites and demand order are flexible. The `self-hosted` label comes first.
+- Pass native YAML Boolean and number inputs to the template and workflow exercises. This checks types before service-specific conversion. Azure’s [additional Boolean spellings](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/boolean?view=azure-pipelines) also work for `readonly` and the optional resource trigger `enabled` flag.
+- The short `echo` commands mark where real work belongs. Only the marker supplied in the task is accepted. A block scalar may end in a newline. No command, action, expression, network call or cloud request is executed by the checker. A marker cannot update an application or evaluate its health.
+- Use ordinary YAML without directives, anchors, aliases, explicit tags or duplicate keys. The shared [bounded reader](../src/pipeline/yaml.mjs) limits a fragment to 16,000 characters, 240 lines, 1,200 characters per line, 550 nodes and 16 nesting levels.
+- The first diagnostic points to a source line. For an omitted property the checker points to its enclosing field. A pass means the requested structure satisfies the local task. Real deployments still need validation in the provider and appropriate resource access.
+
+## Implementation notes and source checks
+
+The [Microsoft AZ-400 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400) covers pipeline authoring, agents, reusable elements, execution order, deployment checks, artifacts and sensitive information. The topic numbers here follow the app’s local index.
+
+| Workshop | Scope and supporting references |
+| --- | --- |
+| `pool` · 3.3 | In Azure DevOps Services, choose a [private pool](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/pool?view=azure-pipelines). The same agent must satisfy a [presence check and an equality check](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/pool-demands?view=azure-pipelines). |
+| `gh-join` · 3.4 | Add a job ID to an existing jobs map. [Job dependencies](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds) use the default success requirement. [Runner labels](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow) are cumulative. The checker accepts a label list or `runs-on.labels`. These are isolated runners for trusted jobs. Review [self-hosted runner safety](https://docs.github.com/en/actions/reference/security/secure-use#hardening-for-self-hosted-runners) before real use. |
+| `template` · 3.4 | Start the [Azure step reference](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-template?view=azure-pipelines) with `template`. Use the specified relative path, optionally prefixed by `./`. The included file owns the [typed parameters](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-parameters?view=azure-devops). |
+| `gh-call` · 3.4 | A [reusable GitHub workflow](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows) is called at job level. GitHub.com supports [both local prefixes](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_iduses), `./` and `$/`, without an `@ref`. Use `./` for GitHub Enterprise Server. |
+| `groups` · 3.4 | Use [list syntax](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/variables?view=azure-pipelines) with each group in the requested order. Start the [local entry](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/variables-name?view=azure-pipelines) with `name`. The group owner has already [authorized the pipeline](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/variable-groups?view=azure-devops). |
+| `upstream` · 3.4 | Disable [push CI](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/trigger?view=azure-pipelines). Put `pipeline` first in the [resource](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/resources-pipelines-pipeline?view=azure-pipelines). Use a [branch list or an include map](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/resources-pipelines-pipeline-trigger?view=azure-pipelines) for the single branch. Include and exclude the exact full refs requested in the last task. Check the [default branch setting](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/pipeline-triggers?view=azure-devops) when troubleshooting. |
+| `download` · 3.1 | Start each [shortcut](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-download?view=azure-pipelines) with `download`. The [resource run](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/resources?view=azure-devops) and the current release are distinct. Use the literal [file patterns](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/file-matching-patterns?view=azure-devops) in the brief. The checker does not enumerate artifact files. |
+| `environment` · 3.6 | Start with `deployment` in the [job list item](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-deployment?view=azure-pipelines). Use a name or a name-only mapping for the [environment](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-deployment-environment?view=azure-pipelines). The [deploy hook](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-deployment-strategy-run-once?view=azure-pipelines) manages steps. The resource owner manages [approval checks](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops). |
+| `rolling` · 3.5 | Write the [rolling strategy](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-deployment-strategy-rolling?view=azure-pipelines) inside a deployment job already targeting [virtual machine resources](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs?view=azure-devops). Hook order follows their lifecycle. A count and a percentage behave differently as the fleet grows. |
+| `gh-token` · 4.2 | Use either environment name form and individual [job permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idpermissions). Other supported scopes can be omitted or explicitly set to `none`. The repository already has [package access](https://docs.github.com/en/packages/learn-github-packages/about-permissions-for-github-packages). [Environment protections](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments) and [Azure OIDC trust](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure) are configured separately. |
+
+[Author content](../src/author/content.mjs), the [compact menu](../src/author/menu.mjs) and the [checker](../src/author/check.mjs) are separate. The checker has no access to the worked examples. Run `node --test tests/author-content.test.mjs` to verify the exercise contracts, alternative layouts, common misconceptions, mutations of required fields and parser limits.

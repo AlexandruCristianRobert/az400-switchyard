@@ -1,0 +1,1239 @@
+{
+  "1.1-01": {
+    "title": "Plan GitHub flow and limit work waiting for review",
+    "topic": "1.1",
+    "exercises": [],
+    "ids": [
+      "cp-flow-path",
+      "cp-draft",
+      "cp-blocker"
+    ]
+  },
+  "1.1-02": {
+    "title": "Route issue feedback to the person who can act",
+    "topic": "1.1",
+    "exercises": [
+      "brief/1.1-02"
+    ],
+    "ids": [
+      "cp-draft",
+      "cp-closed-bug",
+      "cp-cross-repo"
+    ]
+  },
+  "1.1-03": {
+    "title": "Track repository work in GitHub Projects and Azure Boards",
+    "topic": "1.1",
+    "exercises": [
+      "peer/peer-1.1-b"
+    ],
+    "ids": [
+      "cp-portfolio",
+      "cp-two-trackers"
+    ]
+  },
+  "1.1-04": {
+    "title": "Trace a defect through review, tests and a deployed build",
+    "topic": "1.1",
+    "exercises": [
+      "incident/1.1",
+      "peer/peer-1.1-a"
+    ],
+    "ids": [
+      "cp-boards-link"
+    ]
+  },
+  "1.2-01": {
+    "title": "Read a flow dashboard and identify the queue",
+    "topic": "1.2",
+    "exercises": [
+      "incident/1.2"
+    ],
+    "ids": [
+      "cp-flow-scatter",
+      "cp-cfd-band"
+    ]
+  },
+  "1.2-02": {
+    "title": "Build a sprint query and check remaining scope",
+    "topic": "1.2",
+    "exercises": [
+      "peer/peer-1.2-b"
+    ],
+    "ids": [
+      "cp-iteration",
+      "cp-burndown"
+    ]
+  },
+  "1.2-03": {
+    "title": "Find development work waiting for review",
+    "topic": "1.2",
+    "exercises": [
+      "brief/1.2-03",
+      "incident/1.2"
+    ],
+    "ids": [
+      "cp-team-query",
+      "cp-work-item-priority"
+    ]
+  },
+  "1.2-04": {
+    "title": "Choose the denominator for a test pass trend",
+    "topic": "1.2",
+    "exercises": [
+      "brief/1.2-04"
+    ],
+    "ids": [
+      "cp-defects"
+    ]
+  },
+  "1.2-05": {
+    "title": "Query unresolved security findings across repositories",
+    "topic": "1.2",
+    "exercises": [
+      "brief/1.2-05"
+    ],
+    "ids": []
+  },
+  "1.2-06": {
+    "title": "Compare deployment frequency and failed changes",
+    "topic": "1.2",
+    "exercises": [
+      "brief/1.2-06"
+    ],
+    "ids": [
+      "cp-failure-rate",
+      "cp-weighted-failure"
+    ]
+  },
+  "1.2-07": {
+    "title": "Measure recovery from incident timestamps",
+    "topic": "1.2",
+    "exercises": [
+      "brief/1.2-07"
+    ],
+    "ids": [
+      "cp-recovery"
+    ]
+  },
+  "1.3-01": {
+    "title": "Document a workflow in Markdown and Mermaid",
+    "topic": "1.3",
+    "exercises": [
+      "brief/1.3-01",
+      "peer/peer-1.3-a"
+    ],
+    "ids": [
+      "cp-markdown-link",
+      "cp-diagram-dependency"
+    ]
+  },
+  "1.3-02": {
+    "title": "Prepare customer-facing release notes",
+    "topic": "1.3",
+    "exercises": [
+      "incident/1.3"
+    ],
+    "ids": [
+      "cp-release-labelling",
+      "cp-notes-file"
+    ]
+  },
+  "1.3-03": {
+    "title": "Publish a machine-readable API contract",
+    "topic": "1.3",
+    "exercises": [
+      "brief/1.3-03"
+    ],
+    "ids": [
+      "cp-api-response"
+    ]
+  },
+  "1.3-04": {
+    "title": "Generate a changelog between two release tags",
+    "topic": "1.3",
+    "exercises": [
+      "brief/1.3-04"
+    ],
+    "ids": [
+      "cp-notes-span",
+      "cp-notes"
+    ]
+  },
+  "1.3-05": {
+    "title": "Filter webhook events and handle repeat deliveries",
+    "topic": "1.3",
+    "exercises": [
+      "incident/1.3"
+    ],
+    "ids": [
+      "cp-hook-delay",
+      "cp-hook-repeat"
+    ]
+  },
+  "1.3-06": {
+    "title": "Connect GitHub repositories to an Azure Boards project",
+    "topic": "1.3",
+    "exercises": [
+      "brief/1.3-06",
+      "incident/1.1"
+    ],
+    "ids": [
+      "cp-link-locations",
+      "cp-boards-transitions"
+    ]
+  },
+  "1.3-07": {
+    "title": "Send scoped work updates to a Teams channel",
+    "topic": "1.3",
+    "exercises": [
+      "brief/1.3-07",
+      "incident/1.3"
+    ],
+    "ids": [
+      "cp-channel"
+    ]
+  },
+  "2.1-01": {
+    "title": "Choose trunk, feature or release branches for a support policy",
+    "topic": "2.1",
+    "exercises": [
+      "incident/2.1"
+    ],
+    "ids": [
+      "cp-strategy-match",
+      "cp-release-fix"
+    ]
+  },
+  "2.1-02": {
+    "title": "Require the right reviewers and a current PR build",
+    "topic": "2.1",
+    "exercises": [
+      "incident/2.1",
+      "peer/peer-2.1-b"
+    ],
+    "ids": [
+      "cp-validation",
+      "cp-reset-vote"
+    ]
+  },
+  "2.1-03": {
+    "title": "Restrict merge methods and protect the target branch",
+    "topic": "2.1",
+    "exercises": [
+      "peer/peer-2.1-a"
+    ],
+    "ids": [
+      "cp-linear",
+      "cp-policy-combination",
+      "cp-protection"
+    ]
+  },
+  "2.2-01": {
+    "title": "Keep large binaries out of ordinary Git history with LFS",
+    "topic": "2.2",
+    "exercises": [
+      "incident/2.2"
+    ],
+    "ids": [
+      "cp-large-audio",
+      "cp-pointers"
+    ]
+  },
+  "2.2-02": {
+    "title": "Recognize a repository that uses git-fat",
+    "topic": "2.2",
+    "exercises": [
+      "brief/2.2-02"
+    ],
+    "ids": []
+  },
+  "2.2-03": {
+    "title": "Distinguish Scalar maintenance from sparse checkout",
+    "topic": "2.2",
+    "exercises": [
+      "brief/2.2-03"
+    ],
+    "ids": [
+      "cp-monorepo",
+      "cp-sparse"
+    ]
+  },
+  "2.2-04": {
+    "title": "Share a versioned component between repositories",
+    "topic": "2.2",
+    "exercises": [
+      "brief/2.2-04"
+    ],
+    "ids": []
+  },
+  "2.2-05": {
+    "title": "Give contributors the minimum repository rights",
+    "topic": "2.2",
+    "exercises": [
+      "brief/2.2-05"
+    ],
+    "ids": [
+      "cp-entitlement",
+      "cp-contract",
+      "cp-triage"
+    ]
+  },
+  "2.2-06": {
+    "title": "Mark and publish an approved release revision",
+    "topic": "2.2",
+    "exercises": [
+      "incident/2.2"
+    ],
+    "ids": [
+      "cp-release-tag",
+      "cp-publish-one"
+    ]
+  },
+  "2.2-07": {
+    "title": "Recover a path, lost branch tip or published change",
+    "topic": "2.2",
+    "exercises": [
+      "incident/2.2"
+    ],
+    "ids": [
+      "cp-restore-path",
+      "cp-lost-ref",
+      "cp-revert-merge"
+    ]
+  },
+  "2.2-08": {
+    "title": "Distinguish untracking a file from cleaning its history",
+    "topic": "2.2",
+    "exercises": [
+      "brief/2.2-08"
+    ],
+    "ids": [
+      "cp-unstage"
+    ]
+  },
+  "3.1-01": {
+    "title": "Choose GitHub Packages or Azure Artifacts for a consumer",
+    "topic": "3.1",
+    "exercises": [
+      "brief/3.1-01",
+      "peer/peer-3.1-a"
+    ],
+    "ids": [
+      "cp-packages-scope",
+      "cp-feed-map"
+    ]
+  },
+  "3.1-02": {
+    "title": "Restore upstream packages and promote a tested version",
+    "topic": "3.1",
+    "exercises": [
+      "incident/3.1"
+    ],
+    "ids": [
+      "cp-upstream",
+      "cp-promote",
+      "cp-feed-role"
+    ]
+  },
+  "3.1-03": {
+    "title": "Version a dependency by API impact and lock its resolution",
+    "topic": "3.1",
+    "exercises": [
+      "incident/3.1",
+      "peer/peer-3.1-b"
+    ],
+    "ids": [
+      "cp-semver-match",
+      "cp-precedence"
+    ]
+  },
+  "3.1-04": {
+    "title": "Read a calendar version at a month or year boundary",
+    "topic": "3.1",
+    "exercises": [
+      "brief/3.1-04"
+    ],
+    "ids": [
+      "cp-calver"
+    ]
+  },
+  "3.1-05": {
+    "title": "Identify the exact pipeline artifact to promote",
+    "topic": "3.1",
+    "exercises": [
+      "lab/artifact"
+    ],
+    "ids": [
+      "cp-cache-artifact"
+    ]
+  },
+  "3.2-01": {
+    "title": "Enforce a security or quality decision before release",
+    "topic": "3.2",
+    "exercises": [
+      "brief/3.2-01",
+      "lab/approval",
+      "peer/peer-4.3-b"
+    ],
+    "ids": [
+      "cp-scan-gate",
+      "cp-enforce-check"
+    ]
+  },
+  "3.2-02": {
+    "title": "Place local, unit, integration and load tests by risk",
+    "topic": "3.2",
+    "exercises": [
+      "peer/peer-3.2-b"
+    ],
+    "ids": [
+      "cp-test-scope",
+      "cp-load-threshold"
+    ]
+  },
+  "3.2-03": {
+    "title": "Run tests and publish usable reports after failures",
+    "topic": "3.2",
+    "exercises": [
+      "lab/results",
+      "lab/gh-status",
+      "incident/3.2"
+    ],
+    "ids": [
+      "cp-result-merge"
+    ]
+  },
+  "3.2-04": {
+    "title": "Split a suite across eligible test agents",
+    "topic": "3.2",
+    "exercises": [
+      "brief/3.2-04",
+      "incident/3.3",
+      "peer/peer-3.2-a"
+    ],
+    "ids": [
+      "cp-matrix-time"
+    ]
+  },
+  "3.2-05": {
+    "title": "Publish coverage and enforce a change threshold",
+    "topic": "3.2",
+    "exercises": [
+      "incident/3.2"
+    ],
+    "ids": [
+      "cp-coverage-file",
+      "cp-coverage-delta",
+      "cp-coverage-gate"
+    ]
+  },
+  "3.3-01": {
+    "title": "Choose Azure Pipelines or GitHub Actions for a release",
+    "topic": "3.3",
+    "exercises": [
+      "brief/3.3-01"
+    ],
+    "ids": [
+      "cp-platform",
+      "cp-github-app"
+    ]
+  },
+  "3.3-02": {
+    "title": "Plan agent tools, licenses, cost and private connectivity",
+    "topic": "3.3",
+    "exercises": [
+      "incident/3.3"
+    ],
+    "ids": [
+      "cp-capability",
+      "cp-job-slots",
+      "cp-runner-maintenance"
+    ]
+  },
+  "3.3-03": {
+    "title": "Connect a GitHub repository to Azure Pipelines",
+    "topic": "3.3",
+    "exercises": [
+      "brief/3.3-03"
+    ],
+    "ids": [
+      "cp-github-app"
+    ]
+  },
+  "3.3-04": {
+    "title": "Combine hosted jobs with private, repeatable VM agents",
+    "topic": "3.3",
+    "exercises": [
+      "brief/3.3-04",
+      "incident/3.3"
+    ],
+    "ids": [
+      "cp-private-agent",
+      "cp-runner-maintenance"
+    ]
+  },
+  "3.4-01": {
+    "title": "Predict which branch, path or PR starts a run",
+    "topic": "3.4",
+    "exercises": [
+      "paired",
+      "lab/trigger",
+      "lab/gh-filters",
+      "incident/3.4"
+    ],
+    "ids": [
+      "cp-pr-trigger"
+    ]
+  },
+  "3.4-02": {
+    "title": "Separate schedules from upstream completion triggers",
+    "topic": "3.4",
+    "exercises": [
+      "peer/peer-3.4-b"
+    ],
+    "ids": [
+      "cp-schedule-shadow"
+    ]
+  },
+  "3.4-03": {
+    "title": "Write YAML that handles failures, skips and cancellation",
+    "topic": "3.4",
+    "exercises": [
+      "paired",
+      "lab/guard",
+      "lab/strict",
+      "lab/cleanup"
+    ],
+    "ids": [
+      "cp-condition-regression"
+    ]
+  },
+  "3.4-04": {
+    "title": "Trace parameters and outputs between jobs and stages",
+    "topic": "3.4",
+    "exercises": [
+      "timing",
+      "lab/parameter",
+      "lab/output",
+      "lab/signal",
+      "lab/gh-output",
+      "lab/gh-env"
+    ],
+    "ids": []
+  },
+  "3.4-05": {
+    "title": "Schedule parallel checks and a dependent release",
+    "topic": "3.4",
+    "exercises": [
+      "lab/join",
+      "lab/gh-needs",
+      "lab/stages",
+      "incident/3.4"
+    ],
+    "ids": []
+  },
+  "3.4-06": {
+    "title": "Reuse YAML templates with typed inputs",
+    "topic": "3.4",
+    "exercises": [
+      "lab/parameter"
+    ],
+    "ids": [
+      "cp-reuse",
+      "cp-runtime-structure"
+    ]
+  },
+  "3.4-07": {
+    "title": "Share settings between pipelines with variable groups",
+    "topic": "3.4",
+    "exercises": [
+      "brief/3.4-07"
+    ],
+    "ids": [
+      "cp-new-name",
+      "cp-variable-snapshot"
+    ]
+  },
+  "3.4-08": {
+    "title": "Identify what belongs in a Classic task group",
+    "topic": "3.4",
+    "exercises": [
+      "brief/3.4-08"
+    ],
+    "ids": []
+  },
+  "3.4-09": {
+    "title": "Protect a deployment with an environment approval",
+    "topic": "3.4",
+    "exercises": [
+      "lab/approval",
+      "lab/gh-review"
+    ],
+    "ids": [
+      "cp-environment-review",
+      "cp-protected-input"
+    ]
+  },
+  "3.5-01": {
+    "title": "Compare canary, ring, blue-green and A/B releases",
+    "topic": "3.5",
+    "exercises": [
+      "rollout",
+      "incident/3.5",
+      "lab/ring"
+    ],
+    "ids": [
+      "cp-rollout-match",
+      "cp-experiment"
+    ]
+  },
+  "3.5-02": {
+    "title": "Decide when to use a feature flag for a rollout",
+    "topic": "3.5",
+    "exercises": [],
+    "ids": [
+      "cp-dark-launch",
+      "cp-flag-switch"
+    ]
+  },
+  "3.5-03": {
+    "title": "Order prerequisite deployments before consumers",
+    "topic": "3.5",
+    "exercises": [
+      "lab/stages",
+      "lab/dispatch"
+    ],
+    "ids": [
+      "cp-ordered-releases",
+      "cp-expand"
+    ]
+  },
+  "3.5-04": {
+    "title": "Balance traffic and preserve availability during slot swaps",
+    "topic": "3.5",
+    "exercises": [
+      "slot",
+      "incident/3.6",
+      "peer/peer-3.5-a"
+    ],
+    "ids": [
+      "cp-swap-order",
+      "cp-slot-settings"
+    ]
+  },
+  "3.5-05": {
+    "title": "Plan capacity and readiness during a rolling update",
+    "topic": "3.5",
+    "exercises": [
+      "peer/peer-3.5-b"
+    ],
+    "ids": [
+      "cp-rolling"
+    ]
+  },
+  "3.5-06": {
+    "title": "Plan an urgent patch across supported release lines",
+    "topic": "3.5",
+    "exercises": [
+      "brief/3.5-06",
+      "incident/2.1"
+    ],
+    "ids": [
+      "cp-backport-review",
+      "cp-release-fix"
+    ]
+  },
+  "3.5-07": {
+    "title": "Set stop conditions and exercise a recovery path",
+    "topic": "3.5",
+    "exercises": [
+      "rollout",
+      "slot",
+      "lab/rollback"
+    ],
+    "ids": [
+      "cp-swap-back",
+      "cp-traffic-mixture",
+      "cp-migration-retry"
+    ]
+  },
+  "3.6-01": {
+    "title": "Target and refresh flags with Azure App Configuration",
+    "topic": "3.6",
+    "exercises": [
+      "incident/3.6",
+      "peer/peer-3.6-a"
+    ],
+    "ids": [
+      "cp-flag-filter",
+      "cp-flag-stale"
+    ]
+  },
+  "3.6-02": {
+    "title": "Deliver the tested container image to the right target",
+    "topic": "3.6",
+    "exercises": [
+      "brief/3.6-02",
+      "incident/3.5",
+      "peer/peer-3.5-a"
+    ],
+    "ids": [
+      "cp-image-digest"
+    ]
+  },
+  "3.6-03": {
+    "title": "Deploy a built package and run deployment scripts",
+    "topic": "3.6",
+    "exercises": [
+      "brief/3.6-03",
+      "lab/artifact",
+      "lab/rollback",
+      "peer/peer-3.6-b"
+    ],
+    "ids": [
+      "cp-lifecycle"
+    ]
+  },
+  "3.6-04": {
+    "title": "Coordinate a database task with a compatible app version",
+    "topic": "3.6",
+    "exercises": [
+      "brief/3.6-04",
+      "slot"
+    ],
+    "ids": [
+      "cp-expand",
+      "cp-migration-retry"
+    ]
+  },
+  "3.7-01": {
+    "title": "Choose resource provisioning or guest configuration",
+    "topic": "3.7",
+    "exercises": [
+      "incident/3.7"
+    ],
+    "ids": [
+      "cp-iac-choice",
+      "cp-guest-policy"
+    ]
+  },
+  "3.7-02": {
+    "title": "Audit or correct drift with Azure Machine Configuration",
+    "topic": "3.7",
+    "exercises": [
+      "incident/3.7"
+    ],
+    "ids": [
+      "cp-guest-policy"
+    ]
+  },
+  "3.7-03": {
+    "title": "Review and test an infrastructure revision before applying it",
+    "topic": "3.7",
+    "exercises": [
+      "incident/3.7"
+    ],
+    "ids": [
+      "cp-preview-order",
+      "cp-review-inputs",
+      "cp-same-source"
+    ]
+  },
+  "3.7-04": {
+    "title": "Plan the transition from Azure Automation State Configuration",
+    "topic": "3.7",
+    "exercises": [
+      "brief/3.7-04"
+    ],
+    "ids": []
+  },
+  "3.7-05": {
+    "title": "Trace self-service in Azure Deployment Environments",
+    "topic": "3.7",
+    "exercises": [
+      "brief/3.7-05",
+      "incident/3.7"
+    ],
+    "ids": [
+      "cp-catalog-source"
+    ]
+  },
+  "3.8-01": {
+    "title": "Diagnose failures, slow runs and flaky tests",
+    "topic": "3.8",
+    "exercises": [],
+    "ids": [
+      "cp-failure-trend",
+      "cp-flaky",
+      "cp-longest",
+      "cp-quality-rate"
+    ]
+  },
+  "3.8-02": {
+    "title": "Reduce repeat work without losing required outputs",
+    "topic": "3.8",
+    "exercises": [
+      "incident/3.8",
+      "peer/peer-3.8-b"
+    ],
+    "ids": [
+      "cp-cache-inexact",
+      "cp-cache-artifact"
+    ]
+  },
+  "3.8-03": {
+    "title": "Find the cheapest useful increase in parallel capacity",
+    "topic": "3.8",
+    "exercises": [
+      "lab/parallel",
+      "peer/peer-3.4-a"
+    ],
+    "ids": [
+      "cp-parallel-price",
+      "cp-job-utilization"
+    ]
+  },
+  "3.8-04": {
+    "title": "Preserve the required build and release evidence",
+    "topic": "3.8",
+    "exercises": [
+      "incident/3.8",
+      "peer/peer-3.8-a"
+    ],
+    "ids": [
+      "cp-retention-window",
+      "cp-retention-target"
+    ]
+  },
+  "3.8-05": {
+    "title": "Keep required dependency versions during feed cleanup",
+    "topic": "3.8",
+    "exercises": [
+      "brief/3.8-05"
+    ],
+    "ids": [
+      "cp-feed-sources",
+      "cp-promote"
+    ]
+  },
+  "3.8-06": {
+    "title": "Move a Classic build and release to YAML safely",
+    "topic": "3.8",
+    "exercises": [
+      "brief/3.8-06"
+    ],
+    "ids": [
+      "cp-classic"
+    ]
+  },
+  "3.9-01": {
+    "title": "Model an ARM deployment in Bicep across scopes",
+    "topic": "3.9",
+    "exercises": [
+      "incident/3.9",
+      "peer/peer-3.9-a"
+    ],
+    "ids": [
+      "cp-lookup-group",
+      "cp-implicit"
+    ]
+  },
+  "3.9-02": {
+    "title": "Pass safe inputs and outputs between Bicep modules",
+    "topic": "3.9",
+    "exercises": [
+      "incident/3.9",
+      "peer/peer-3.9-b"
+    ],
+    "ids": [
+      "cp-mod-out",
+      "cp-param-sort"
+    ]
+  },
+  "4.1-01": {
+    "title": "Compare Entra service principals and managed identities",
+    "topic": "4.1",
+    "exercises": [
+      "brief/4.1-01",
+      "incident/4.1"
+    ],
+    "ids": [
+      "cp-identity-pairs",
+      "cp-redeploy"
+    ]
+  },
+  "4.1-02": {
+    "title": "Scope GITHUB_TOKEN or choose a GitHub App",
+    "topic": "4.1",
+    "exercises": [
+      "peer/peer-4.1-b",
+      "lab/gh-token"
+    ],
+    "ids": [
+      "cp-token",
+      "cp-installation",
+      "cp-token-narrow"
+    ]
+  },
+  "4.1-03": {
+    "title": "Recognize when a GitHub personal token is appropriate",
+    "topic": "4.1",
+    "exercises": [
+      "brief/4.1-03"
+    ],
+    "ids": [
+      "cp-token"
+    ]
+  },
+  "4.1-04": {
+    "title": "Authorize a service connection for a deployment",
+    "topic": "4.1",
+    "exercises": [],
+    "ids": [
+      "cp-connection",
+      "cp-service-auth"
+    ]
+  },
+  "4.1-05": {
+    "title": "Limit and replace an Azure DevOps personal token",
+    "topic": "4.1",
+    "exercises": [
+      "brief/4.1-05"
+    ],
+    "ids": []
+  },
+  "4.1-06": {
+    "title": "Assign GitHub repository roles for delegated work",
+    "topic": "4.1",
+    "exercises": [
+      "incident/4.1"
+    ],
+    "ids": [
+      "cp-triage",
+      "cp-contract"
+    ]
+  },
+  "4.1-07": {
+    "title": "Grant Azure DevOps rights through security groups",
+    "topic": "4.1",
+    "exercises": [
+      "brief/4.1-07",
+      "peer/peer-4.1-a"
+    ],
+    "ids": [
+      "cp-entitlement"
+    ]
+  },
+  "4.1-08": {
+    "title": "Choose Stakeholder access or an outside collaborator role",
+    "topic": "4.1",
+    "exercises": [
+      "peer/peer-4.1-a"
+    ],
+    "ids": [
+      "cp-entitlement",
+      "cp-contract"
+    ]
+  },
+  "4.1-09": {
+    "title": "Set up a project and divide work between teams",
+    "topic": "4.1",
+    "exercises": [
+      "brief/4.1-09",
+      "peer/peer-1.2-b"
+    ],
+    "ids": [
+      "cp-iteration"
+    ]
+  },
+  "4.2-01": {
+    "title": "Choose the right Key Vault object and access role",
+    "topic": "4.2",
+    "exercises": [
+      "brief/4.2-01"
+    ],
+    "ids": [
+      "cp-vault-object",
+      "cp-vault-plane",
+      "cp-variable-snapshot"
+    ]
+  },
+  "4.2-02": {
+    "title": "Use GitHub OIDC and scope any remaining secrets",
+    "topic": "4.2",
+    "exercises": [
+      "incident/4.2",
+      "peer/peer-4.2-a",
+      "peer/peer-4.2-b",
+      "lab/gh-oidc"
+    ],
+    "ids": [
+      "cp-trust-match"
+    ]
+  },
+  "4.2-03": {
+    "title": "Federate an Azure pipeline and map vault secrets",
+    "topic": "4.2",
+    "exercises": [
+      "brief/4.2-03"
+    ],
+    "ids": [
+      "cp-connection",
+      "cp-rotated",
+      "cp-new-name"
+    ]
+  },
+  "4.2-04": {
+    "title": "Protect a signing file during deployment",
+    "topic": "4.2",
+    "exercises": [],
+    "ids": [
+      "cp-secure-upload",
+      "cp-secure-rotation",
+      "cp-file-boundary"
+    ]
+  },
+  "4.2-05": {
+    "title": "Keep credentials out of arguments and logs",
+    "topic": "4.2",
+    "exercises": [
+      "incident/4.2",
+      "lab/gh-token"
+    ],
+    "ids": [
+      "cp-env-map",
+      "cp-structured-mask",
+      "cp-logging"
+    ]
+  },
+  "4.3-01": {
+    "title": "Place code, license, dependency and secret checks",
+    "topic": "4.3",
+    "exercises": [
+      "incident/4.3",
+      "peer/peer-4.3-b"
+    ],
+    "ids": [
+      "cp-scan-map",
+      "cp-license"
+    ]
+  },
+  "4.3-02": {
+    "title": "Connect an Azure DevOps organization to Defender for Cloud",
+    "topic": "4.3",
+    "exercises": [
+      "brief/4.3-02"
+    ],
+    "ids": [
+      "cp-multi-cloud"
+    ]
+  },
+  "4.3-03": {
+    "title": "Set up GitHub security checks for source and secrets",
+    "topic": "4.3",
+    "exercises": [
+      "incident/4.3"
+    ],
+    "ids": [
+      "cp-codeql",
+      "cp-supported-secret",
+      "cp-dependency-pr"
+    ]
+  },
+  "4.3-04": {
+    "title": "Configure Advanced Security for Azure Repos",
+    "topic": "4.3",
+    "exercises": [
+      "brief/4.3-04"
+    ],
+    "ids": []
+  },
+  "4.3-05": {
+    "title": "Verify the GitHub Advanced Security connection to Defender",
+    "topic": "4.3",
+    "exercises": [
+      "brief/4.3-05"
+    ],
+    "ids": [
+      "cp-multi-cloud"
+    ]
+  },
+  "4.3-06": {
+    "title": "Scan an image and follow its digest into production",
+    "topic": "4.3",
+    "exercises": [
+      "incident/4.3"
+    ],
+    "ids": [
+      "cp-image-scan",
+      "cp-registry-running",
+      "cp-image-digest"
+    ]
+  },
+  "4.3-07": {
+    "title": "Run CodeQL in the build container",
+    "topic": "4.3",
+    "exercises": [
+      "brief/4.3-07"
+    ],
+    "ids": [
+      "cp-codeql"
+    ]
+  },
+  "4.3-08": {
+    "title": "Triage a Dependabot alert for an existing dependency",
+    "topic": "4.3",
+    "exercises": [
+      "incident/4.3",
+      "peer/peer-4.3-a"
+    ],
+    "ids": [
+      "cp-remediate",
+      "cp-new-advisory"
+    ]
+  },
+  "5.1-01": {
+    "title": "Turn a log query into a useful team alert",
+    "topic": "5.1",
+    "exercises": [
+      "brief/5.1-01",
+      "incident/5.1"
+    ],
+    "ids": [
+      "cp-log-alert",
+      "cp-shared-oncall",
+      "cp-maintenance-scope"
+    ]
+  },
+  "5.1-02": {
+    "title": "Collect requests and dependencies in Application Insights",
+    "topic": "5.1",
+    "exercises": [
+      "incident/5.1",
+      "peer/peer-5.1-b"
+    ],
+    "ids": [
+      "cp-outgoing",
+      "cp-availability"
+    ]
+  },
+  "5.1-03": {
+    "title": "Connect a virtual machine to VM insights",
+    "topic": "5.1",
+    "exercises": [
+      "brief/5.1-03",
+      "peer/peer-5.1-a"
+    ],
+    "ids": []
+  },
+  "5.1-04": {
+    "title": "Collect Kubernetes logs with Container insights",
+    "topic": "5.1",
+    "exercises": [
+      "brief/5.1-04"
+    ],
+    "ids": [
+      "cp-pods"
+    ]
+  },
+  "5.1-05": {
+    "title": "Route storage logs to the right workspace",
+    "topic": "5.1",
+    "exercises": [],
+    "ids": [
+      "cp-diagnostic",
+      "cp-diagnostic-routing"
+    ]
+  },
+  "5.1-06": {
+    "title": "Inspect network topology and connection health",
+    "topic": "5.1",
+    "exercises": [
+      "brief/5.1-06"
+    ],
+    "ids": []
+  },
+  "5.1-07": {
+    "title": "Create and filter an Insights chart in GitHub Projects",
+    "topic": "5.1",
+    "exercises": [
+      "brief/5.1-07"
+    ],
+    "ids": []
+  },
+  "5.1-08": {
+    "title": "Read GitHub Actions usage and performance insights",
+    "topic": "5.1",
+    "exercises": [
+      "brief/5.1-08"
+    ],
+    "ids": []
+  },
+  "5.1-09": {
+    "title": "Set up GitHub Actions failure notifications",
+    "topic": "5.1",
+    "exercises": [
+      "brief/5.1-09"
+    ],
+    "ids": []
+  },
+  "5.1-10": {
+    "title": "Notify a team about an Azure Pipelines event",
+    "topic": "5.1",
+    "exercises": [
+      "brief/5.1-10"
+    ],
+    "ids": [
+      "cp-hook-service"
+    ]
+  },
+  "5.2-01": {
+    "title": "Compare CPU, memory, disk and network evidence",
+    "topic": "5.2",
+    "exercises": [
+      "brief/5.2-01"
+    ],
+    "ids": [
+      "cp-metric-log"
+    ]
+  },
+  "5.2-02": {
+    "title": "Compare usage with latency and failure trends",
+    "topic": "5.2",
+    "exercises": [
+      "brief/5.2-02",
+      "peer/peer-5.2-b"
+    ],
+    "ids": [
+      "cp-p95",
+      "cp-sample-rate",
+      "cp-weight",
+      "cp-instrument"
+    ]
+  },
+  "5.2-03": {
+    "title": "Follow a slow request through its distributed trace",
+    "topic": "5.2",
+    "exercises": [
+      "incident/5.2"
+    ],
+    "ids": [
+      "cp-parent",
+      "cp-dependency-join",
+      "cp-trace-critical"
+    ]
+  },
+  "5.2-04": {
+    "title": "Filter, group and interpret telemetry with KQL",
+    "topic": "5.2",
+    "exercises": [
+      "incident/5.2",
+      "peer/peer-5.2-a"
+    ],
+    "ids": [
+      "cp-aggregate-filter",
+      "cp-five-minute-total"
+    ]
+  }
+}

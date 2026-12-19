@@ -1,0 +1,30 @@
+.plan-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.plan-editor label{min-width:0}
+.stack.plan-editor{gap:16px}
+.plan-editor>div.row:last-child{position:sticky;bottom:0;padding:12px 0;background:white;z-index:1;margin-block:-6px}
+.plan-editor>div.row:last-child:before{content:"";position:absolute;inset:-9px 0 auto;height:9px;pointer-events:none;background:linear-gradient(transparent,white)}
+dialog:has(.plan-editor){scroll-padding-bottom:100px}
+.plan-fields>.stack:first-child{gap:14px}
+.plan-editor label select,.plan-editor label input{width:100%;margin-top:5px;min-width:0}
+.plan-editor .calendar-summary{border-radius:16px;background:var(--soft);padding:16px;align-self:start;width:100%;font-size:.93rem;gap:8px}
+.calendar-summary strong{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.calendar-summary small{color:#405c57}
+.calendar-summary .split{padding-top:7px;border-top:1px solid #c5dcd0;font-size:.92em;gap:5px}
+.day-off-picker{padding-block:5px;border-block:1px solid var(--line)}
+.day-off-picker>summary{list-style:none;padding-block:9px;display:flex;align-items:center;gap:9px;color:var(--primary);cursor:pointer}
+.day-off-picker>summary svg:last-child{margin-left:auto}
+.day-off-picker[open]>summary svg:last-child{transform:rotate(180deg)}
+.day-off-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:7px;padding:4px 4px 9px;max-height:34svh;overflow:auto;overscroll-behavior:contain}
+.day-off-grid button{display:flex;align-items:center;flex-direction:column;justify-content:center;line-height:1.15;gap:3px;padding:8px 3px;border:1px solid var(--control);border-radius:12px;background:white;font-size:.9rem}
+.day-off-grid button b{font-weight:680;letter-spacing:-.02em}
+.day-off-grid button small{font-size:.86em}
+.day-off-grid button span{display:flex;align-items:center;gap:3px;min-height:1.18em;font-size:.82em}
+.day-off-grid button[aria-pressed=true]{background:var(--deep);border-color:var(--deep)}
+.day-off-grid button[aria-pressed=true] *{color:white}
+.day-off-grid button:hover{box-shadow:0 0 0 1px var(--primary)}
+@media(max-width:665px){
+  .plan-fields{grid-template-columns:minmax(0,1fr);gap:14px}
+  .day-off-grid{grid-template-columns:repeat(auto-fit,minmax(min(69px,100%),1fr));gap:6px}
+  .calendar-summary .split{flex-wrap:wrap}
+  .plan-editor .calendar-summary{padding:14px}
+}

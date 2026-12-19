@@ -1,0 +1,100 @@
+.slot-page>.crumb{margin-bottom:0}
+.slot-page>.split{gap:16px}
+.slot-brief{max-width:85ch;display:grid;gap:8px;font-size:.95rem;color:var(--dim)}
+.slot-brief>p{max-width:none}
+.slot-brief>details{font-size:.875rem}
+.slot-workspace{scroll-margin:20px}
+.slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--gap)}
+.slot-board{border-radius:var(--round);box-shadow:var(--shadow);border:1px solid var(--line);background:white;overflow:hidden}
+.slot-console{background:radial-gradient(circle at 110% 100%,#1d535c 0%,transparent 66%),#103c38;color:#ecfff7;padding:21px var(--pad) 24px}
+.slot-console>.split{gap:9px}
+.slot-console>.split strong{color:white;font-size:1.04rem}
+.slot-console>.split>span{display:inline-flex;font-size:.81rem;font-weight:650;border-radius:20px;background:#d1f6c1;color:#164b39;padding:4px 11px}
+.slot-topology{margin-top:22px}
+.slot-traffic,.slot-hosts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.slot-traffic>div{justify-content:center;gap:7px;color:#dcf7ed;font-size:.86rem}
+.slot-traffic>div+div{color:#d7e9ff}
+.slot-routes{display:block;width:100%;height:44px;margin:6px 0}
+.slot-routes path{stroke:#38605c;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.slot-routes .flow,.slot-routes .probe{stroke-dasharray:8 9;stroke:#9ee3c5;animation:slot-flow 1.5s linear infinite}
+.slot-routes .probe{stroke:#a8cdea;animation-duration:3.2s}
+.slot-routes .end{stroke:#dcf8e9;stroke-width:2}
+@keyframes slot-flow{to{stroke-dashoffset:-34}}
+.slot-server{border:1px solid #599581;background:#20594d;border-radius:14px;padding:13px 18px;font-size:.95rem;line-height:1.25;color:#effff4}
+.slot-server.staging{border-color:#628c9f;background:#224f61;color:#f2fbff}
+.slot-server .row{gap:12px;flex-wrap:wrap}
+.slot-server strong{font-family:var(--display);font-size:clamp(29px,3.8vw,42px);letter-spacing:-.05em;color:white;animation:slot-load .25s ease-out}
+.slot-server small{color:#e6fff6;font-size:.82rem}
+.slot-server.staging small{color:#e4f6ff}
+.slot-pause{text-align:center;border:1px solid #cee1dc60;background:#92cabb19;padding:9px 13px;border-radius:10px;font-size:.85rem;margin-top:12px}
+@keyframes slot-load{from{transform:translateY(-5px);opacity:.2}}
+.slot-sheet{padding:21px var(--pad) var(--pad)}
+.slot-event{font-weight:550;font-size:.97rem}
+.slot-settings{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.9rem;letter-spacing:0}
+.slot-caption{text-align:left;font-size:.86rem;color:var(--dim);margin-bottom:4px}
+.slot-settings thead{font-family:var(--font);text-align:left;color:var(--ink);font-weight:650}
+.slot-settings :is(td,th){border-bottom:1px solid var(--line);padding:11px 6px 11px 0;text-align:left;overflow-wrap:anywhere;line-height:1.3}
+.slot-settings thead th:first-child{width:30%}
+.slot-settings td{font-family:var(--mono);font-size:.88rem}
+.slot-settings th[scope=row] .setting-name{font-family:var(--mono);font-size:.84rem}
+.slot-settings small{display:flex;align-items:center;font-family:var(--font);font-size:.81rem;gap:5px;margin-top:3px}
+.slot-changed{color:var(--deep);font-weight:730;background:#cef6dc;box-shadow:0 0 0 3px #cef6dc;border-radius:5px;width:fit-content}
+.slot-reading{border-radius:13px;padding:16px 18px;background:var(--soft2)}
+.slot-reading.good{background:var(--soft)}
+.slot-reading.bad{background:#ffede4}
+.slot-reading .minor-title{margin-bottom:9px;font-size:1.08rem}
+.slot-reading .split{gap:12px;font-size:.92rem;padding:3px 0}
+.slot-reading dt{font-weight:500;max-width:56%}
+.slot-reading dd{text-align:right;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.slot-prompts fieldset{margin-top:4px}
+.slot-choice,.slot-switch{padding:12px 14px;border:1px solid var(--line-dark);border-radius:11px;color:var(--text);font-weight:550;line-height:1.47;background:white}
+.slot-choice span{flex:1}
+.slot-choice+.slot-choice{margin-top:7px}
+.slot-choice:hover,.slot-switch:hover{border-color:var(--primary)}
+.slot-choice.picked,.slot-choice.valid{background:var(--soft);border-color:var(--primary);color:var(--deep)}
+.slot-choice.missed{background:#fff1ea;color:#8f301b;border-color:#c25e42}
+.slot-prompts fieldset:disabled label{cursor:default}
+.slot-feedback{scroll-margin-bottom:70px}
+.slot-summary{padding:0 4px;display:grid;gap:5px}
+.slot-summary p{font-size:.95rem}
+.slot-goal{padding:18px;border-radius:12px;background:var(--sky);display:grid;gap:7px;font-size:.95rem}
+.slot-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slot-actions .button{font-size:.92rem;padding:12px 10px}
+.slot-receipts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-block:1px solid var(--line);padding:13px 0;color:var(--dim);font-size:.95rem}
+.slot-receipts strong{font-family:var(--mono);margin-left:3px}
+.slot-recap{border-bottom:1px solid var(--line);padding:13px 0;display:grid;gap:4px;font-size:.92rem}
+@media(min-width:961px) and (min-height:970px){
+ .slot-monitor{position:sticky;top:15px}
+}
+@media(max-width:960px){
+ .slot-grid{grid-template-columns:1fr}
+ .slot-page{max-width:710px;margin:auto}
+ .slot-traffic,.slot-hosts{gap:11px}
+ .slot-routes{height:28px}
+ .slot-console{padding:17px}
+ .slot-topology{margin-top:13px}
+ .slot-reading dl{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+ .slot-reading .split{display:block}
+ .slot-reading dt{max-width:100%}
+ .slot-reading dd{text-align:left}
+ .slot-sheet{gap:12px;padding:16px}
+}
+@media(max-width:590px){
+ .slot-server{padding:11px}
+ .slot-server .row{gap:5px}
+ .slot-server .split svg{display:none}
+ .slot-server small{font-size:.75rem}
+ .slot-server .split{font-size:.865rem}
+ .slot-traffic>div{font-size:.8rem}
+ .slot-settings :is(td,th){font-size:.82rem}
+ .slot-settings th[scope=row] .setting-name,.slot-settings td{font-size:clamp(11px,3vw,14px)}
+ .slot-settings small{font-size:.73rem}
+ .slot-settings thead th:first-child{width:29%}
+ .slot-sheet{padding:13px}
+ .slot-reading{padding:13px}
+ .slot-reading dl{display:block}
+ .slot-reading .split{display:flex}
+ .slot-reading dd{text-align:right}
+ .slot-choice{padding:11px}
+ .slot-actions .button{font-size:.87rem}
+}
