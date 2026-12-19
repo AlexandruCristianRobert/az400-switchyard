@@ -13,3 +13,4 @@ coverage/
 public/audio/*.onnx
 __pycache__/
 .venv/
+/output/pdf/

@@ -24,6 +24,7 @@ The December 2026 plan starts with three hours a day and a December 31 target. C
 - [Exam objectives](https://alexandrucristianrobert.github.io/az400-switchyard/#/objectives/open) shows which tasks still need applied practice. Pin a task to give it priority when the plan has room.
 - [Review](https://alexandrucristianrobert.github.io/az400-switchyard/#/review) brings back uncertain answers, missed decisions and assisted exercises. [Personal recap](https://alexandrucristianrobert.github.io/az400-switchyard/#/recap) gives you a compact study sheet to read or print.
 - [Rehearsals](https://alexandrucristianrobert.github.io/az400-switchyard/#/practice/papers) offer two different 40-question papers. Take A, repair weak decisions, then take B. Compare pace, errors and retries without changing the original results.
+- [December worksheet (PDF)](https://alexandrucristianrobert.github.io/az400-switchyard/december-practice.pdf) pairs the sample December 19–31 checklist with three short pipeline and rollout exercises. Print it or fill in a copy. Follow the in-app plan if your dates change.
 
 ![Deployment strategy sessions by date, with an activity list for the selected date](docs/preview/skills.png)
 

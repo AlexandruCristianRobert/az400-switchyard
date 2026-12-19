@@ -34,6 +34,7 @@ Run each file with `node scripts/<filename>`. Most checks use a local Vite previ
 | `diagrams.mjs`, `writing.mjs`, `syntax.mjs` | Change all 176 inputs across 54 worked examples, practise guided and independent writing, and switch between GitHub Actions and Azure Pipelines. |
 | `designer.mjs`, `release.mjs`, `reference.mjs` | Edit job graphs in two forms, test release decisions, check source links and try timed reference searches. |
 | `rehearsals.mjs`, `check-transfer.mjs`, `check-personal.mjs`, `check-recap.mjs` | Compare first attempts, apply the rule to a new case, retry a missed decision, verify original scores and print A4 recaps. |
+| `worksheet.mjs` | Check the worksheet fields and destinations, download it offline from the study plan on a narrow phone, compare it with the original and open all 16 linked app pages offline. |
 | `find.mjs`, `check-pace.mjs`, `progress.mjs` | Follow search results, pause the timer, recover records, handle two open tabs and simulate storage failures. |
 | `schedule.mjs` | Simulate a learner using the production scheduler. The optional JSON argument accepts `days`, `minutes`, `skip`, `overrides`, `errors`, `priority` and `randomSeed`. It substitutes recorded outcomes for UI work. |
 

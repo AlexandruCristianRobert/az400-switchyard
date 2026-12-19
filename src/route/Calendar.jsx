@@ -1,5 +1,5 @@
 import React,{lazy,useLayoutEffect,useMemo,useRef,useState} from 'react'
-import {Check,ArrowRight,Settings2,ChevronRight,TrainFront,CalendarDays,Flag,Rows3,BookOpen,Sun} from 'lucide-react'
+import {Check,ArrowRight,Settings2,ChevronRight,TrainFront,CalendarDays,Flag,Rows3,BookOpen,Sun,FileDown} from 'lucide-react'
 import {Button,Heading,Source,useApp} from '../base/ui'
 import {formatDay,duration,budget} from '../core/dates.mjs'
 import {calendarRows,official} from '../core/route.mjs'
@@ -107,6 +107,10 @@ export default function Calendar(){
             <BookOpen size={17}/>{size-gaps.length} of {size} exam tasks practised <ArrowRight size={16}/>
           </a>
           {!!s.pins?.length&&<a className="link" href="#/objectives/pinned">{s.pins.length} pinned <ChevronRight size={16}/></a>}
+        </div>
+        <div className="stack tight">
+          <a className="link" href="./december-practice.pdf" download="Switchyard-December.pdf"><FileDown size={17}/>December worksheet (PDF)</a>
+          <small>Print the 19–31 December sample plan or fill in the YAML and rollout exercises on screen. Your answers stay in your copy.</small>
         </div>
         <details className="panel plan-notes"><summary>How the schedule adapts</summary>
           <div className="stack tight">
