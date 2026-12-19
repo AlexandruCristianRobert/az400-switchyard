@@ -11,6 +11,7 @@ npm ci
 npm test
 npm run build
 node scripts/check-release.mjs
+node scripts/first-screen.mjs
 node scripts/check-path.mjs
 node scripts/curriculum.mjs sample
 ```
@@ -41,8 +42,9 @@ Set `QA_MOBILE=1` for the narrow touch version of `curriculum.mjs` and `all-ques
 ## Accessibility and offline study
 
 - **Layout and interaction** · Run `node scripts/accessibility.mjs`. Set `QA_PHASES=pages,flows,keyboard,contrast,controls` to include additional focus and border samples. Use `QA_SIZES=desktop,phone,narrow,larger,zoom200,zoom400,tablet` for the main seven viewports. Results include axe findings, overflow, target sizing, keyboard paths and measured colors. Checks on reduced CSS viewports simulate reflow. They do not establish formal accessibility conformance or replace a human screen reader review.
+- **First visit** · Run `node scripts/first-screen.mjs` with Chrome or Edge. It checks which poster and fonts reach the screen, listens for layout shifts, and records load measurements for four browser configurations. The narrow profile uses a 320-pixel viewport, 150 ms latency, 210,000 bytes per second and fourfold CPU throttling. Initial page measurements exclude the separate service worker download. Absolute timings depend on the machine and connection.
 - **Offline install** · Run `node scripts/check-offline.mjs`. By default this loads both optional packs, about 145 MB combined. It verifies offline refresh, missing-file repair, tests in the code editor, a saved paper answer, video seeking, audio playback and local speech synthesis. Set `QA_MEDIA=0` for core files only. Speech checks verify audio events and advancing playback. Pronunciation and perceived quality require listening.
-- **Interrupted update** · Run `node scripts/upgrade.mjs` with one build or supply three distinct production directories in release order. The test uses an isolated server, two tabs and an unrelated sibling application. It interrupts an installation, checks that the current version survives, then checks the draft, a previously unopened page, a repair retry and the sibling's data.
+- **Interrupted update** · Run `node scripts/upgrade.mjs` with one build or supply three distinct production directories in release order. The test uses an isolated server, two tabs and an unrelated sibling application. It interrupts an installation, checks that the current version survives, then checks the draft, a previously unopened page, a repair retry and the sibling's data. Unchanged core files from the active release can be copied after a fresh size and digest check. The test also damages a cached illustration, verifies its replacement and counts requests on retry.
 - **Moving from CloudPrep** · `node scripts/cloudprep.mjs` is an optional compatibility test. Point `CLOUDPREP_DIST` to a built copy of CloudPrep, or use `QA_SITE` for the two published apps. It grades an answer in CloudPrep, fills the remaining test records with synthetic data, downloads the original JSON and tries both import paths. It checks cancel, a conflicting answer, a second import and resuming both open sessions. Switchyard itself has no runtime dependency on the old project.
 
 ## Time and coverage
@@ -56,7 +58,7 @@ The following scripts use elapsed time by default. Set `QA_ACCELERATED=1` to adv
 | `guided-paper.mjs` | An 80-minute rehearsal with pacing guidance, a device change and automatic submission. |
 | `offline-focus.mjs` | A 45-minute study window and five-minute break on a narrow touch viewport, including reloads while offline. |
 
-During preparation for the December release, the automated checks passed 706 unit and content tests. The seven-layout audit recorded 1,295 checks. Both the desktop and narrow touch runs in Chrome completed all 208 activities and checked all 506 questions. A full twelve-day browser exercise reached all 112 mapped tasks by December 28. Its dates, opportunities and counts reflect that specific simulated learner. Actual plans vary with prior results, available minutes, days off and the time left.
+During preparation for the December release, the automated checks passed 709 unit and content tests. The seven-layout audit recorded 1,295 checks. Both the desktop and narrow touch runs in Chrome completed all 208 activities and checked all 506 questions. A full twelve-day browser exercise reached all 112 mapped tasks by December 28. Its dates, opportunities and counts reflect that specific simulated learner. Actual plans vary with prior results, available minutes, days off and the time left.
 
 Edge, Playwright Firefox and Playwright WebKit also completed the 16-activity sample. An early WebKit trial caught an address change that could leave the study plan displaying the previous tab during startup. After updating the navigation listener, 72 rapid WebKit trials reached the requested skill, changed views and returned through browser history. The Firefox editor checks enter YAML through individual keystrokes to exercise normal typing.
 

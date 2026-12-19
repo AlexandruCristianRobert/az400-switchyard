@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#123833" />
+  <link rel="preload" href="./node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="description" content="Study AZ-400 by repairing releases, investigating incidents and testing real YAML changes in local simulations." />
   <link rel="icon" href="./mark.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -11,7 +13,7 @@
   <title>Switchyard · AZ-400</title>
 </head>
 <body>
-  <div id="root"><p style="font:1rem system-ui; margin:12vh 9vw">Opening your study plan…</p></div>
+  <div id="root"><p role="status" style="position:fixed;top:12vh;left:8vw;margin:0;color:#123833;font:1rem system-ui">Opening your study plan…</p></div>
   <noscript>Switchyard needs JavaScript to run practice and store your answers on this device.</noscript>
   <script type="module" src="./src/main.jsx"></script>
 </body>

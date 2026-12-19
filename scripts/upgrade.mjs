@@ -43,6 +43,11 @@ async function build(dir,earlier=false) {
       entry[1]=data.length
       entry[2]=createHash('sha256').update(data).digest('base64')
     }
+    if(earlier&&path==='licenses/dependencies.txt'){
+      // Same path, length and response URL. Only a digest distinguishes it.
+      data[0]^=1
+      entry[2]=createHash('sha256').update(data).digest('base64')
+    }
     files.set(entry[0],data)
   }
   if(earlier) {
@@ -211,12 +216,38 @@ try {
   assert.equal((await state(lab)).drafts[labKey].attempts,1)
   console.log('Installed',old.release,'with two tabs and an unfinished YAML lab')
 
+  // An old copy can be stale even when the path and byte length match.
+  // Damage only this fixture's poster and leave a second poster unchanged.
+  const damaged='images/night.webp'
+  const prior=new Map(old.core.files.map(([file,,hash])=>[file,hash]))
+  // Releases predating the per-tab handoff have no reliable active pointer.
+  // These safely download a complete new core instead of guessing its owner.
+  const known=await lab.evaluate(async name=>{
+    const saved=await caches.match('./.tab-releases',{cacheName:'switchyard-offline:'+new URL('./',document.baseURI).href+':tabs'})
+    return !!saved&&(await saved.json()).active===name
+  },cacheName(old))
+  if(builds.length<2)assert.equal(known,true)
+  const changed=target=>target.core.files.filter(([file,,hash])=>!known||file===damaged||prior.get(file)!==hash)
+  await lab.evaluate(async ({name,damaged})=>{
+    const cache=await caches.open(name)
+    const res=await cache.match('./'+damaged)
+    const bytes=new Uint8Array(await res.arrayBuffer())
+    bytes[bytes.length-1]^=1
+    await cache.put('./'+damaged,new Response(bytes,{headers:res.headers}))
+  },{name:cacheName(old),damaged})
+  hits.length=0
+
   // Fail one lazy chunk while installing. The old release must keep control
   // until the new core is complete and the learner chooses to switch.
   live=interrupted
   unavailable=fault
   assert.equal(await install(settings),'redundant')
   assert.ok(hits.includes(fault))
+  if(sameCore) {
+    assert.ok(hits.includes(damaged))
+    if(known&&prior.get('images/lake.webp')===next.core.files.find(x=>x[0]==='images/lake.webp')?.[2])assert.ok(!hits.includes('images/lake.webp'))
+    assert.deepEqual(hits.filter(x=>next.files.has(x)&&x!=='sw.js').sort(),changed(next).map(x=>x[0]).sort())
+  }
   await checkWorker(lab,old)
   assert.deepEqual(await inventory(lab,interrupted),lessonFiles(interrupted).filter(x=>x!==scope+fault))
   assert.equal(await button(settings,'Reload to update').count(),0)
@@ -225,8 +256,18 @@ try {
   live=next
   assert.equal(await install(settings),'installed')
   await button(settings,'Reload to update').waitFor()
-  const expected=sameCore?[fault]:next.core.files.map(([path])=>path)
+  const expected=sameCore?[fault]:changed(next).map(([path])=>path)
   assert.deepEqual(hits.filter(x=>next.files.has(x)&&x!=='sw.js').sort(),expected.sort())
+  const bytes=changed(next).reduce((sum,[,n])=>sum+n,0)
+  const poster=await settings.evaluate(async ({name,damaged})=>{
+    const res=await (await caches.open(name)).match('./'+damaged)
+    return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',await res.arrayBuffer()))))
+  },{name:cacheName(next),damaged})
+  assert.equal(poster,next.core.files.find(x=>x[0]===damaged)[2])
+  if(known){
+    assert.ok(bytes<next.core.bytes)
+    console.log('Verified reusable files, fetched the damaged illustration and avoided '+(next.core.bytes-bytes)+' core bytes')
+  }else console.log('Verified a complete download for a legacy worker without an active cache pointer')
   await checkWorker(settings,old)
   assert.deepEqual(await inventory(lab,next),lessonFiles(next))
   const pending='# Add the second dependency before packaging\n'+draft

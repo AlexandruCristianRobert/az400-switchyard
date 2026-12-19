@@ -1,6 +1,6 @@
 # Illustration notes
 
-The original Switchyard travel posters were created with the built-in image generation tool and encoded as WebP at their native dimensions for static hosting. They are decorative. All dates, questions, controls and pipeline data remain separate selectable content. The first poster served as the style reference for the other four. The prompts are below.
+The original Switchyard travel posters were created with the built-in image generation tool. Each has a native-size WebP and a lighter 1,120-pixel-wide WebP for phones. The browser selects one rendition from the same composition according to the displayed size and screen density. The posters are decorative. All dates, questions, controls and pipeline data remain separate selectable content. The first poster served as the style reference for the other four. The prompts are below.
 
 ## public/images/viaduct.webp
 

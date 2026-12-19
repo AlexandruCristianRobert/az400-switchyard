@@ -1,5 +1,5 @@
 @font-face{font-family:"DM Sans";font-weight:100 1000;font-style:normal;font-display:swap;src:url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2")}
-@font-face{font-family:"Bricolage";font-weight:200 800;font-style:normal;font-display:swap;src:url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2")}
+@font-face{font-family:"Bricolage";font-weight:200 800;font-style:normal;font-display:swap;src:url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2") format("woff2")}
 @font-face{font-family:"JetBrains";font-weight:100 800;font-style:normal;font-display:swap;src:url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2")}
 :root{
  --paper:#f6f8f5;--white:#fff;--ink:#123833;--text:#2c4844;--dim:#536863;--line:#dce4df;--line-dark:#c4d2cc;--control:#728881;

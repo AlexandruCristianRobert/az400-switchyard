@@ -10,8 +10,15 @@ export function localDay(time=Date.now()) {
 export const validDay = d => typeof d==='string' && /^20\d\d-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10)===d
 export const distance = (from,to) => Math.round((Date.parse(to)-Date.parse(from))/86400000)
 export const plus = (d,n) => new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10)
+// The same four date styles appear throughout the calendar. Treat the
+// input as a civil date even if the device changes time zones mid-session.
+const formats=[]
 export function formatDay(date,day=false,year=false) {
-  return new Date(date+'T12:00:00').toLocaleDateString('en-GB',{weekday:day?'short':undefined,day:'numeric',month:'short',year:year?'numeric':undefined})
+  const index=(day?1:0)+(year?2:0)
+  const formatter=formats[index]??=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',
+    weekday:day?'short':undefined,day:'numeric',month:'short',year:year?'numeric':undefined})
+  const stamp=Date.parse(date+'T12:00:00Z')
+  return Number.isFinite(stamp)?formatter.format(stamp):'Invalid Date'
 }
 export const duration = n=> n<60?n+' min':Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':'')
 export const clockText = seconds => pad(Math.floor(seconds/60))+':'+pad(seconds%60)

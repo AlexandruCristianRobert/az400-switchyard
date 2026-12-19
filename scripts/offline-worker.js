@@ -78,19 +78,38 @@ async function readStatus() {
   return result
 }
 
+// A returning learner already has most static lessons and illustrations.
+// Copy a file only from the active release and only if its decoded bytes
+// match the incoming manifest. Never use an interrupted installation here.
+async function reuseCore(source,key,size,expected) {
+  try {
+    const saved=await caches.match(key,{cacheName:source})
+    if(saved?.status!==200||saved.redirected||saved.url!==key)return
+    const bytes=await saved.clone().arrayBuffer()
+    if(bytes.byteLength!==size)return
+    const hash=await crypto.subtle.digest('SHA-256',bytes)
+    if(btoa(String.fromCharCode(...new Uint8Array(hash)))===expected)return saved
+  } catch {
+    // Cache eviction and unreadable files fall back to a checked download.
+  }
+}
+
 // Fetch whole files even for audio. Media players later request single byte
 // ranges, which can be satisfied from these copies in airplane mode.
 async function install(name,progress=()=>{},signal) {
   const cache=await caches.open(bucket(name))
+  const active=name==='core'?(await table()).active:null
+  const reuse=coreName(active)&&active!==bucket(name)
   const stored=new Set((await cache.keys()).map(x=>x.url))
   const queue=shelf.groups[name].files.filter(([path])=>!stored.has(address(path)))
   const total=shelf.groups[name].files.length
   let count=total-queue.length
   const load=async()=>{
     while(queue.length&&!signal?.aborted) {
-      const [path,,hash]=queue.shift()
+      const [path,size,hash]=queue.shift()
       const key=address(path)
-      const res=await fetch(key,{cache:'reload',signal,integrity:'sha256-'+hash})
+      const previous=reuse&&await reuseCore(active,key,size,hash)
+      const res=previous||await fetch(key,{cache:'reload',signal,integrity:'sha256-'+hash})
       if(res.status!==200||res.redirected) throw Error('Incomplete file')
       await cache.put(key,res)
       progress({count:++count,total})

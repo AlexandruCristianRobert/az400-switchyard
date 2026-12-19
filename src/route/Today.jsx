@@ -17,6 +17,15 @@ const icons={test:ListChecks,release:TrainFront,write:SquareCode,syntax:GitBranc
 const verbs={test:'Start check',release:'Lead the release',write:'Write YAML',syntax:'Practise YAML',incident:'Investigate',lab:'Open lab',recall:'Start recall',compare:'Compare',assemble:'Rebuild',
   slot:'Practise a swap',brief:'Start lesson',peer:'Review a proposal',timing:'Trace a variable',cards:'Review cards',retry:'Practise again',
   drill:'Start practice',case:'Start case',rollout:'Start rollout',paired:'Trace a run',paper:'View rehearsal',review:'Start review',outside:'Open Microsoft',reflect:'Review paper',guide:'Open guide'}
+// The poster is wider than its visible area on phones. Include the hidden
+// width in the browser's image choice so high-density screens stay sharp.
+export function Scenery({art,banner=false}) {
+  const path='./images/'+art
+  const width=art==='viaduct'?2098:2100
+  return <img alt="" className={banner?'scenery':undefined} fetchPriority={banner?'high':'auto'}
+    sizes={banner?'(max-width: 600px) clamp(490px, 135vw, 700px), 1260px':'(max-width: 600px) max(445px, 100vw), 860px'}
+    srcSet={path+'-1120.webp 1120w, '+path+'.webp '+width+'w'} src={path+'.webp'}/>
+}
 function Banner({day,p}) {
   const {s,calendar,modal,day:today,pace}=useApp()
   const here=day.date===today
@@ -27,7 +36,7 @@ function Banner({day,p}) {
   const resume=here&&s.last&&s.last.key===next?.key
   const night=day.art==='night'
   return <section className={'banner '+day.art}>
-    <img className="scenery" alt="" fetchPriority="high" src={'./images/'+day.art+'.webp'}/>
+    <Scenery art={day.art} banner/>
     <div className="landscape-copy">
       <div className="dateline row">
         <CalendarDays size={17}/>{formatDay(day.date,true)}

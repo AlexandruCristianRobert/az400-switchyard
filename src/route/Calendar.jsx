@@ -1,10 +1,10 @@
-import React,{lazy,useLayoutEffect,useRef,useState} from 'react'
+import React,{lazy,useLayoutEffect,useMemo,useRef,useState} from 'react'
 import {Check,ArrowRight,Settings2,ChevronRight,TrainFront,CalendarDays,Flag,Rows3,BookOpen,Sun} from 'lucide-react'
 import {Button,Heading,Source,useApp} from '../base/ui'
 import {formatDay,duration,budget} from '../core/dates.mjs'
 import {calendarRows,official} from '../core/route.mjs'
 import {catalog,topicName} from '../core/planner.mjs'
-import {DailyPlan} from './Today'
+import {DailyPlan,Scenery} from './Today'
 import {openSkills} from '../core/refresh.mjs'
 import pinIndex from '../data/pins.json'
 import ExportPlan from './ExportPlan'
@@ -20,7 +20,7 @@ export default function Calendar(){
   const preview=useRef(null)
   const move=useRef(false)
   const focus=r.days.find(d=>d.date===picked)||r.today
-  const rows=calendarRows(s,r,catalog)
+  const rows=useMemo(()=>calendarRows(s,r,catalog),[s,r])
   const p=rows[focus.index].plan
   const upcoming=!!s.profile.goal&&r.left>0
   const daysLeft=r.days.filter(d=>d.date>=day&&d.id!=='rest').length
@@ -37,17 +37,19 @@ export default function Calendar(){
   useLayoutEffect(()=>{
     const node=list.current?.querySelector('[aria-pressed=true]')
     if(!node) return
+    // The first stop is already visible on initial layout.
+    if(!move.current&&focus.index===0)return
     const small=matchMedia('(max-width:800px)').matches
     const box=list.current
     if(small) box.scrollLeft=node.offsetLeft+(node.offsetWidth-box.clientWidth)/2
     else if(node.offsetTop<box.scrollTop||node.offsetTop+node.offsetHeight>box.scrollTop+box.clientHeight)
       box.scrollTop=node.offsetTop+(node.offsetHeight-box.clientHeight)/2
-    const bounds=preview.current.getBoundingClientRect()
-    if(move.current&&(bounds.top<-15||bounds.top>innerHeight-115)) {
-      preview.current.scrollIntoView({block:'start'})
+    if(move.current) {
+      const {top}=preview.current.getBoundingClientRect()
+      if(top<-15||top>innerHeight-115)preview.current.scrollIntoView({block:'start'})
     }
     move.current=false
-  },[focus.date])
+  },[focus.date,skills,focus.index])
   return <>
     <Heading title="Your study plan" description={upcoming?
       'Targeting '+formatDay(s.profile.goal,true,true)+' with '+duration(s.profile.minutes)+' a day.':
@@ -95,7 +97,7 @@ export default function Calendar(){
       </aside>
       <div className="stack loose">
         <div className={'landscape '+focus.art} ref={preview}>
-          <img alt="" src={'./images/'+focus.art+'.webp'}/>
+          <Scenery art={focus.art}/>
           <div className="landscape-copy" aria-live="polite"><small>{formatDay(focus.date,true,true)}{focus.id==='rest'?'':' · '+duration(p.total)}</small><h2>{focus.title}</h2><p>{focus.goal}</p>
           <Button href={focus.date===day?'#/':'#/day/'+focus.date}>{focus.date===day?'Open today':'Open this day'}<ArrowRight size={17}/></Button></div>
         </div>
